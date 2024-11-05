@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Recetas</title>
+</head>
+<body>
+    <h1>Recetas</h1>
+    {% if recetas.error %}
+        <p>{{ recetas.error }}</p>
+    {% else %}
+        <ul>
+            {% for receta in recetas.results %}
+                <li>
+                    <h2>{{ receta.title }}</h2>
+                    <img src="{{ receta.image }}" alt="{{ receta.title }}" width="200">
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>
+
