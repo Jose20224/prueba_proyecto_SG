@@ -19,6 +19,11 @@ def login(request):
         return render(request,'saborG/login.html')
 
 
+def registrarse(request):
+
+    return render(request,'saborG/registrarse.html')
+
+
 
 
 def recetas(request):

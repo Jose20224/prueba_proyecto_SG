@@ -1,4 +1,66 @@
-.navbar>.container-fluid>.navbar-brand>.icono_index{
-    height: 3rem;
-    width: 5rem;
+
+.navbar{
+    display: flex;
+    justify-content: space-between;
+    background-color: rgb(65, 145, 210);
+
 }
+
+.navbar>.izquierda{
+    display: flex;
+    gap: 20px;
+    justify-items: center;
+}
+
+.izquierda>.imagen{
+    height: 50px;
+    width: 100px;
+
+    filter: drop-shadow(
+        10px 7px 3.5px black
+    );
+
+   
+}
+
+.izquierda>.titulo{
+    font-size: 38px;
+    color: #c6a10d;
+    text-shadow: 7px 6px 4px rgb(43, 43, 43);
+}
+
+.centro,.derecha{
+    display: flex;
+    justify-items: center;
+
+}
+
+.centro>ul{
+display: flex;
+gap: 50px;
+list-style: none;
+}
+
+.centro>ul>li{
+    font-size: 1.5rem;
+}
+
+.derecha>ul{
+    display: flex;
+    gap: 50px;
+    list-style: none;
+
+    position: relative;
+    right: 15px;
+    }
+    
+    .derecha>ul>li{
+        font-size: 1.5rem;
+    }
+
+
+
+    main{
+        height: 45rem;
+        width: 100%;
+    }
