@@ -7,6 +7,16 @@
 <a href="{% url 'recetas' %}">vamos</a>
 
 <div class="content_index">
+   {{mens}}
+
+    <form action="{% url 'prueba' %}" method="post">
+        {% csrf_token %}
+        <label for="em">gmail</label>
+        <input id="em" type="email" name="gma">
+        <label for="de">texto</label>
+        <input id="de" type="text" name="texto">
+        <input type="submit">
+    </form>
 
 </div>
 

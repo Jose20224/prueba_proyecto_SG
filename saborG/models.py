@@ -1,40 +1,44 @@
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 
-
 class User(AbstractUser):
-    pass
-
-class Usuario(models.Model):
-    nombre = models.CharField(max_length=50)
-    correo_electronico = models.EmailField(max_length=80, unique=True)
-    password = models.CharField(max_length=160)
-    estado = models.CharField(max_length=10, choices=[('Activo', 'Activo'), ('No_activo', 'No_activo')], default='No_activo')
+    estado = models.CharField(
+        max_length=10, 
+        choices=[('Activo', 'Activo'), ('No_activo', 'No_activo')], 
+        default='No_activo'
+    )
     codigo_activacion = models.CharField(max_length=12, blank=True, null=True)
     primer_ves = models.BooleanField(default=False)
     informacion_nutricional = models.BooleanField(default=False)
 
+    # Para evitar conflictos con los campos 'groups' y 'user_permissions'
+    groups = models.ManyToManyField(
+        'auth.Group',
+        related_name="custom_user_groups",
+        blank=True
+    )
+    user_permissions = models.ManyToManyField(
+        'auth.Permission',
+        related_name="custom_user_permissions",
+        blank=True
+    )
 
 class Intolerancia(models.Model):
     tipo_intolerancia = models.CharField(max_length=120)
-    descripcion = models.CharField(max_length=125)
+    descripcion = models.CharField(max_length=255)
 
     def __str__(self):
         return self.tipo_intolerancia
 
 class Dieta(models.Model):
     tipo_dieta = models.CharField(max_length=120)
-    descripcion = models.CharField(max_length=125)
+    descripcion = models.CharField(max_length=255)
 
     def __str__(self):
         return self.tipo_dieta
 
-
-    def __str__(self):
-        return self.nombre
-
 class UserIntolerancia(models.Model):
-    usuario = models.ForeignKey(Usuario, on_delete=models.CASCADE)
+    usuario = models.ForeignKey(User, on_delete=models.CASCADE)
     intolerancia = models.ForeignKey(Intolerancia, on_delete=models.CASCADE)
 
     class Meta:
@@ -42,12 +46,12 @@ class UserIntolerancia(models.Model):
 
 class RecetaUser(models.Model):
     titulo_receta = models.CharField(max_length=50)
-    ingredientes = models.CharField(max_length=200)  # Almacena ingredientes separados por comas
-    imagen_platillo = models.TextField()  # Guardar imagen como una URL o base64
+    ingredientes = models.CharField(max_length=200)  # Ingredientes separados por comas
+    imagen_platillo = models.TextField()  # URL o base64 de la imagen
     fecha_echa = models.DateField()
-    equipo_usar = models.CharField(max_length=200)  # Almacena equipo separado por comas
+    equipo_usar = models.CharField(max_length=200)  # Equipo separado por comas
     metodo_elaboracion = models.TextField()
-    usuario = models.ForeignKey(Usuario, on_delete=models.CASCADE)
+    usuario = models.ForeignKey(User, on_delete=models.CASCADE)
 
     def __str__(self):
         return self.titulo_receta
