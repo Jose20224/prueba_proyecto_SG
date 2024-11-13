@@ -1,0 +1,43 @@
+{% extends "saborG/layout.html" %}
+{% load static %}
+
+{% block lick %}
+     <link rel="stylesheet" href="{% static 'saborG/CSS/recuperar_cuenta.css' %}">
+{% endblock %}
+
+
+<!-- contenido del index -->
+{% block main %}
+
+<div class="container">
+     <div class="form-section">
+         <h2>Recuperar Cuenta</h2>
+         <form class="formulario">
+             <div class="elementos">
+ 
+                 <label for="email">Correo electrónico</label>
+                 <input type="email" id="email" name="email" required>
+                 
+                 <label for="new-password">Codigo de Recuperacion</label>
+                 <input type="password" id="new-password" name="new-password" required>
+                 
+                 
+             </div>
+             
+             <div class="links">
+                 <button type="submit">Confirmar</button>
+                <span> <a href="{% url val %}">regresar</a> o <a href="{% url 'recuperar_contra' %}">Cambiar contraseña</a> </span>
+             </div>
+         </form>
+     </div>
+ </div>
+
+
+
+{% endblock %}
+
+
+<!--scrip que se usan en esta plantilla en especifico-->
+{% block script %}
+    
+{% endblock %}

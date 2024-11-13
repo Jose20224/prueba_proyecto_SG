@@ -1,0 +1,23 @@
+.margine{
+    margin: 50px;
+    
+}
+
+/* Estilo para espaciado entre tarjetas */
+.card-custom {
+    width: 100%;
+    max-width: 28rem;
+    height: 32rem;
+}
+
+/* Ajusta el espaciado entre tarjetas */
+.row.justify-content-center .col-12 .card-custom {
+    margin: 0.5rem; /* Ajusta el margen como prefieras */
+}
+
+/* Responsive: Ajusta el espaciado según el tamaño de pantalla */
+@media (max-width: 576px) {
+    .card-custom {
+        margin: 10px auto;
+    }
+}

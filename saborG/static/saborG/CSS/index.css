@@ -1,0 +1,87 @@
+.principal{
+    width: 100%;
+  
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+
+.principal>.contenedor{
+background-color: bisque;
+
+width: 80%;
+height: 46rem;
+margin: 30px;
+
+display: flex;
+justify-content: center;
+
+opacity: 0;  /* Elementos invisibles por defecto */
+transform: translateY(50px); /* Los elementos están desplazados hacia abajo */
+animation: aparecer 1s ease-out forwards; /* Aplicamos la animación */
+
+}
+
+.contenedor>.cont_img,.cont_info{
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.contenedor>.cont_info{
+    flex-flow: column;
+}
+
+.principal {
+    margin: 0;
+    padding: 0;
+}
+
+.contenedor:nth-child(1) {
+    animation-delay: 0.3s;
+}
+
+.contenedor:nth-child(2) {
+    animation-delay: 0.6s;
+}
+
+.contenedor:nth-child(3) {
+    animation-delay: 0.9s;
+}
+
+@keyframes aparecer {
+    0% {
+        opacity: 0; /* Inicialmente invisibles */
+        transform: translateY(50px); /* Inicia desplazado */
+    }
+    100% {
+        opacity: 1; /* Finaliza visible */
+        transform: translateY(0); /* Regresa a su posición original */
+    }
+}
+
+.contenedor.salida {
+    animation: desaparecer 1s ease-out forwards; /* Animación para desaparecer */
+}
+
+@keyframes desaparecer {
+    0% {
+        opacity: 1; /* Inicia visible */
+        transform: translateY(0); /* Posición original */
+    }
+    100% {
+        opacity: 0; /* Finaliza invisible */
+        transform: translateY(50px); /* Se mueve hacia abajo */
+    }
+}
+
+/* Opcional: Si necesitas un efecto suave de desaparición cuando se sale de la pantalla */
+@media (prefers-reduced-motion: reduce) {
+    .contenedor {
+        animation-duration: 0.3s;
+        animation-timing-function: ease-in-out;
+    }
+}

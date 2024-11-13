@@ -1,69 +1,98 @@
-
-.navbar{
-    display: flex;
-    justify-content: space-between;
-    background-color: rgb(65, 145, 210);
-
-}
-
-.navbar>.izquierda{
-    display: flex;
-    gap: 20px;
-    justify-items: center;
-}
-
-.izquierda>.imagen{
-    height: 50px;
-    width: 100px;
-
-    filter: drop-shadow(
-        10px 7px 3.5px black
-    );
-
+.hola{
+    background-color: white;
    
 }
 
-.izquierda>.titulo{
-    font-size: 38px;
+
+main{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/*=========================================================================*/
+/*=========================================================================*/
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    background-color: rgb(65, 145, 210);
+}
+
+.izquierda {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.derecha{
+    position: relative;
+    right: 30px;
+}
+
+.izquierda .imagen {
+    height: 50px;
+    width: 100px;
+    filter: drop-shadow(10px 7px 3.5px black);
+}
+
+.izquierda .titulo {
+    font-size: 38px; /* Ajusta según el espacio disponible */
     color: #c6a10d;
     text-shadow: 7px 6px 4px rgb(43, 43, 43);
 }
 
-.centro,.derecha{
+.centro ul,
+.derecha ul {
     display: flex;
-    justify-items: center;
-
-}
-
-.centro>ul{
-display: flex;
-gap: 50px;
-list-style: none;
-}
-
-.centro>ul>li{
-    font-size: 1.5rem;
-}
-
-.derecha>ul{
-    display: flex;
-    gap: 50px;
+    gap: 17px;
     list-style: none;
+    padding-left: 0;
+}
 
-    position: relative;
-    right: 15px;
+.centro ul li,
+.derecha ul li {
+    font-size: 1.6rem;
+}
+
+
+.link:hover {
+    color: rgb(82, 82, 82);
+    text-decoration: underline;
+}
+
+/* Ajustes para cuando el offcanvas esté activo */
+.offcanvas-header h5 {
+    color: #c6a10d;
+}
+
+@media (max-width: 992px) {
+    .titulo {
+        font-size: 24px; /* Tamaño reducido en pantallas pequeñas */
     }
-    
-    .derecha>ul>li{
-        font-size: 1.5rem;
+    .derecha ul,
+    .centro ul {
+        flex-direction: column;
+        gap: 10px;
     }
 
-    .derecha>ul>li.a{
-        color: black;
+    .izquierda .titulo {
+        font-size: 22px; /* Ajusta según el espacio disponible */
+        color: #c6a10d;
+        text-shadow: 7px 6px 4px rgb(43, 43, 43);
     }
 
+    .izquierda .imagen {
+        height: 30px;
+        width: 60px;
+        filter: drop-shadow(10px 7px 3.5px black);
+    }
+}
 
-    main{
-        height: 45rem;
+/*=========================================================================*/
+/*=========================================================================*/
+
+main{
         width: 100%;
     }

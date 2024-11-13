@@ -1,0 +1,117 @@
+.hola{
+    background-color: #2f8c85;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 50rem;
+    background-color: #2f8c85;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.form-section {
+    background-color: #aee1db;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    
+    justify-content: space-around;
+    width: 60%;
+    height: 50%;
+}
+
+.form-section h2 {
+    font-size: 38px;
+    color: #333;
+    margin-bottom: 5px;
+    margin-left: 30%;text-shadow: 5px 7px 4px rgb(118, 118, 118);
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    text-align: left;
+}
+
+.form-section>.formulario{
+    display: flex;
+
+}
+
+.form-section>.formulario>.elementos{
+    
+    width: 50%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.form-section>.formulario>.elementos>label {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 5px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.form-section>.formulario>.elementos> input {
+    width: 80%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1.5px solid #454545;
+    border-radius: 4px;
+    font-size: 14px;
+    outline: none;
+    box-shadow: 4px 5px 12px rgb(71, 71, 71);
+}
+
+.form-section>.formulario>.elementos input:hover{
+    border: 2.5px solid black;
+}
+
+.form-section button {
+    background-color: #4ab5ac;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 20px;
+    font-size: 15px;
+    transition: background-color 0.3s;
+    width: 45%;
+    margin-top: 10px;
+}
+
+.form-section button:hover {
+    background-color: #3a9f95;
+}
+
+.links {
+    margin-top: 10px;
+    font-size: 14px;
+
+    width: 50%;
+    height: 100%;
+
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.links>span{
+    margin-top: 30px;
+}
+
+.links>span> a {
+    color: #007acc;
+    text-decoration: none;
+    margin: 0 5px;
+    font-size: 17px;
+}
+
+.links>span> a:hover {
+    text-decoration: underline;
+}

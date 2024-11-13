@@ -1,7 +1,14 @@
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 
+# Modelo de usuario personalizado, sin necesidad de redefinir 'groups' y 'user_permissions'
+# Modelo de usuario personalizado sin redefinir 'groups' y 'user_permissions'
 class User(AbstractUser):
+    pass
+
+# Modelo complemento con campos adicionales (sin grupos y permisos)
+class complemento_usuarios(models.Model):
+    usuario = models.ForeignKey(User, on_delete=models.CASCADE)  # Relación con User
     estado = models.CharField(
         max_length=10, 
         choices=[('Activo', 'Activo'), ('No_activo', 'No_activo')], 
@@ -11,17 +18,6 @@ class User(AbstractUser):
     primer_ves = models.BooleanField(default=False)
     informacion_nutricional = models.BooleanField(default=False)
 
-    # Para evitar conflictos con los campos 'groups' y 'user_permissions'
-    groups = models.ManyToManyField(
-        'auth.Group',
-        related_name="custom_user_groups",
-        blank=True
-    )
-    user_permissions = models.ManyToManyField(
-        'auth.Permission',
-        related_name="custom_user_permissions",
-        blank=True
-    )
 
 class Intolerancia(models.Model):
     tipo_intolerancia = models.CharField(max_length=120)
@@ -73,8 +69,9 @@ class RecetaIntolerancia(models.Model):
 class ComentarioReceta(models.Model):
     fecha_comentario = models.DateField()
     contenido_comentario = models.CharField(max_length=180)
-    nombre_user_elaborado = models.CharField(max_length=180)
+    usuario = models.ForeignKey(User, on_delete=models.CASCADE)  # Relación con el usuario real
     receta = models.ForeignKey(RecetaUser, on_delete=models.CASCADE)
 
     def __str__(self):
-        return f"Comentario de {self.nombre_user_elaborado} en {self.receta}"
+        return f"Comentario de {self.usuario.username} en {self.receta}"
+
