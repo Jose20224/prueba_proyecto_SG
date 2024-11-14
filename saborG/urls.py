@@ -3,7 +3,8 @@ from django.urls import path
 
 urlpatterns =[
     path('',views.index , name='index'),
-    path('recetas/<int:i>',views.recetas,name='recetas'),#quitar
+    path('principal',views.index_logiado,name='principal'),
+    path('recetas/<int:i>',views.recetas,name='recetas'),
     path('login',views.login,name='login'),
     path('registrarse',views.registrarse,name='registrarse'),
     path('logout',views.logout_view,name='logout'),
@@ -11,5 +12,6 @@ urlpatterns =[
     path('recuperar_contra',views.recuperar_contra,name='recuperar_contra'),
     path('recuperar_cuenta/<str:val>',views.recuperar_cuenta,name='recuperar_cuenta'),
     path('Buscar_recetas',views.Buscar_recetas,name='Buscar_recetas'),
-    path('prueba',views.prueba,name='prueba'),#quitar
+    path('perfil',views.perfil,name='perfil'),
+
 ]

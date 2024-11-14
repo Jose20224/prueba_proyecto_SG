@@ -1,0 +1,62 @@
+{% extends "saborG/layout.html" %}
+{% load static %}
+
+{% block lick %}
+<link rel="stylesheet" href="{% static 'saborG/CSS/perfil.css' %}">
+{% endblock %}
+
+
+{% block main %}
+
+<div class="profile-container">
+    <div class="profile-header">
+        <img src="path/to/profile-image.jpg" alt="Foto de perfil" class="profile-img">
+        <div class="profile-info">
+            <h1>Nombre del Usuario</h1>
+            <p class="username">@username</p>
+            <p class="bio">Apasionado por la cocina internacional. Amante de la comida casera y saludable.</p>
+            <button class="edit-button">Editar Perfil</button>
+        </div>
+    </div>
+    
+    <div class="profile-links">
+        <a href="#">Recetas Favoritas</a>
+        <a href="#">Recetas Recientes</a>
+        <a href="#">Plan de Comidas</a>
+    </div>
+
+    <div class="profile-details">
+        <h2>Información Personal</h2>
+        <p><strong>Email:</strong> usuario@example.com</p>
+        <p><strong>Ubicación:</strong> Managua, Nicaragua</p>
+        <p><strong>Dietas:</strong> Vegetariana</p>
+        <p><strong>Intolerancias:</strong> Lactosa, Gluten</p>
+    </div>
+
+    <div class="profile-favorites">
+        <h2>Recetas Favoritas</h2>
+        <div class="favorite-item">
+            <img src="path/to/recipe-image.jpg" alt="Receta favorita">
+            <div class="favorite-info">
+                <p class="recipe-title">Paella Valenciana</p>
+                <p class="recipe-desc">Una receta clásica de la cocina española con arroz y mariscos.</p>
+            </div>
+        </div>
+        <div class="favorite-item">
+            <img src="path/to/recipe-image2.jpg" alt="Receta favorita">
+            <div class="favorite-info">
+                <p class="recipe-title">Tacos Mexicanos</p>
+                <p class="recipe-desc">Auténticos tacos de carne con cebolla, cilantro y salsa.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+{% endblock %}
+
+<!--scrip que se usan en esta plantilla en especifico-->
+{% block script %}
+
+{% endblock %}

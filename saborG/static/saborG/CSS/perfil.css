@@ -1,0 +1,126 @@
+
+.profile-container {
+    width: 90%;
+    
+    background-color: #ffffff;
+    padding: 20px;
+    
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+}
+
+.profile-img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin-right: 15px;
+    object-fit: cover;
+    border: 2px solid #4CAF50;
+}
+
+.profile-info h1 {
+    font-size: 22px;
+    color: #333;
+}
+
+.username {
+    font-size: 14px;
+    color: #666;
+    margin: 4px 0;
+}
+
+.bio {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 8px;
+}
+
+.edit-button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.profile-links {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px 0;
+    padding: 10px 0;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    box-shadow: 1px 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.profile-links a {
+    color: #4CAF50;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.profile-details {
+    padding: 20px 0;
+}
+
+.profile-details h2 {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.profile-details p {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.profile-favorites {
+    padding-top: 20px;
+}
+
+.profile-favorites h2 {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.favorite-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    background-color: #f8f9fa;
+    padding: 10px;
+}
+
+.favorite-item img {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    object-fit: cover;
+    margin-right: 10px;
+}
+
+.favorite-info {
+    font-size: 13px;
+    color: #444;
+}
+
+.recipe-title {
+    font-weight: bold;
+    color: #333;
+}
+
+.recipe-desc {
+    font-size: 12px;
+    color: #777;
+}

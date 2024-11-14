@@ -7,34 +7,34 @@ def populate_diet_and_intolerance(apps, schema_editor):
     Intolerancia = apps.get_model('saborG', 'Intolerancia')
 
     dietas_predeterminadas = [
-            {"tipo_dieta": "Vegano", "descripcion": "Ningún ingrediente puede contener carne o subproductos cárnicos, como huesos o gelatina, ni puede contener huevos, lácteos o miel."},
-            {"tipo_dieta": "Pescetariano", "descripcion": "Todo está permitido, excepto la carne y los subproductos cárnicos: algunos pescetarianos comen huevos y lácteos, otros no."},
+            {"tipo_dieta": "Vegan", "descripcion": "Ningún ingrediente puede contener carne o subproductos cárnicos, como huesos o gelatina, ni puede contener huevos, lácteos o miel."},
+            {"tipo_dieta": "Pescatarian", "descripcion": "Todo está permitido, excepto la carne y los subproductos cárnicos: algunos pescetarianos comen huevos y lácteos, otros no."},
             {"tipo_dieta": "Paleo", "descripcion": "Los ingredientes permitidos incluyen carne (especialmente alimentada con pasto), pescado, huevos, verduras, algunos aceites (por ejemplo, aceite de coco y aceite de oliva) y, en cantidades más pequeñas, frutas, nueces y batatas. También permitimos la miel y el jarabe de arce (popular en los postres Paleo, pero los seguidores estrictos de Paleo pueden no estar de acuerdo). Los ingredientes no permitidos incluyen legumbres (por ejemplo, frijoles y lentejas), granos, lácteos, azúcar refinada y alimentos procesados."},
-            {"tipo_dieta": "Primordial", "descripcion": "Muy similar a Paleo, excepto que se permiten lácteos: piense en leche cruda y entera, mantequilla, ghee, etc."},
-            {"tipo_dieta": "Bajo FODMAP", "descripcion": "FODMAP son las siglas en inglés de 'oligosacáridos y polioles fermentables'. Nuestra ontología sabe qué alimentos se consideran ricos en este tipo de carbohidratos (por ejemplo, legumbres, trigo y productos lácteos)."},
-            {"tipo_dieta": "Entero30", "descripcion": "Los ingredientes permitidos incluyen carne, pescado/marisco, huevos, verduras, fruta fresca, aceite de coco, aceite de oliva, pequeñas cantidades de frutos secos y nueces/semillas. Los ingredientes no permitidos incluyen edulcorantes añadidos (naturales y artificiales, excepto pequeñas cantidades de jugo de fruta), lácteos (excepto mantequilla clarificada o ghee), alcohol, granos, legumbres (excepto judías verdes, guisantes dulces y guisantes) y aditivos alimentarios, como carragenina, glutamato monosódico y sulfitos."},
-            {"tipo_dieta": "Vegetariano", "descripcion": "Ningún ingrediente puede contener carne o subproductos cárnicos, como huesos o gelatina."},
-            {"tipo_dieta": "Lacto-vegetariano", "descripcion": "Todos los ingredientes deben ser vegetarianos y ninguno de los ingredientes puede ser o contener huevo."},
-            {"tipo_dieta": "Ovo-Vegetariano", "descripcion": "Todos los ingredientes deben ser vegetarianos y ninguno de los ingredientes puede ser o contener lácteos."},
-            {"tipo_dieta": "Sin gluten", "descripcion": "Eliminar el gluten significa evitar el trigo, la cebada, el centeno y otros granos que contienen gluten y los alimentos elaborados con ellos (o que pueden haber sido contaminados de forma cruzada)."},
-            {"tipo_dieta": "Ketogénica", "descripcion": "La dieta cetogénica se basa más en la proporción de grasas, proteínas y carbohidratos en la dieta que en ingredientes específicos. En términos generales, los alimentos ricos en grasas y proteínas son aceptables y los alimentos ricos en carbohidratos no lo son. La fórmula que utilizamos tiene un 55-80% de contenido de grasa, un 15-35% de contenido de proteínas y menos del 10% de carbohidratos."},
+            {"tipo_dieta": "Primal", "descripcion": "Muy similar a Paleo, excepto que se permiten lácteos: piense en leche cruda y entera, mantequilla, ghee, etc."},
+            {"tipo_dieta": "Low FODMAP", "descripcion": "FODMAP son las siglas en inglés de 'oligosacáridos y polioles fermentables'. Nuestra ontología sabe qué alimentos se consideran ricos en este tipo de carbohidratos (por ejemplo, legumbres, trigo y productos lácteos)."},
+            {"tipo_dieta": "Whole30", "descripcion": "Los ingredientes permitidos incluyen carne, pescado/marisco, huevos, verduras, fruta fresca, aceite de coco, aceite de oliva, pequeñas cantidades de frutos secos y nueces/semillas. Los ingredientes no permitidos incluyen edulcorantes añadidos (naturales y artificiales, excepto pequeñas cantidades de jugo de fruta), lácteos (excepto mantequilla clarificada o ghee), alcohol, granos, legumbres (excepto judías verdes, guisantes dulces y guisantes) y aditivos alimentarios, como carragenina, glutamato monosódico y sulfitos."},
+            {"tipo_dieta": "Vegetarian", "descripcion": "Ningún ingrediente puede contener carne o subproductos cárnicos, como huesos o gelatina."},
+            {"tipo_dieta": "Lacto-Vegetarian", "descripcion": "Todos los ingredientes deben ser vegetarianos y ninguno de los ingredientes puede ser o contener huevo."},
+            {"tipo_dieta": "Ovo-Vegetarian", "descripcion": "Todos los ingredientes deben ser vegetarianos y ninguno de los ingredientes puede ser o contener lácteos."},
+            {"tipo_dieta": "Gluten Free", "descripcion": "Eliminar el gluten significa evitar el trigo, la cebada, el centeno y otros granos que contienen gluten y los alimentos elaborados con ellos (o que pueden haber sido contaminados de forma cruzada)."},
+            {"tipo_dieta": "Ketogenic", "descripcion": "La dieta cetogénica se basa más en la proporción de grasas, proteínas y carbohidratos en la dieta que en ingredientes específicos. En términos generales, los alimentos ricos en grasas y proteínas son aceptables y los alimentos ricos en carbohidratos no lo son. La fórmula que utilizamos tiene un 55-80% de contenido de grasa, un 15-35% de contenido de proteínas y menos del 10% de carbohidratos."},
         ]
 
 
         
         # Datos predeterminados para el modelo Intolerancia
     intolerancias_predeterminadas = [
-            {"tipo_intolerancia": "Marisco", "descripcion": "Reacción a cualquier tipo de marisco, incluidos los crustáceos y moluscos."},
-            {"tipo_intolerancia": "Cacahuete", "descripcion": "Reacción a productos derivados del cacahuete, como la mantequilla de cacahuete."},
-            {"tipo_intolerancia": "Grano", "descripcion": "Reacción a productos derivados de granos enteros y refinados."},
+            {"tipo_intolerancia": "Seafood", "descripcion": "Reacción a cualquier tipo de marisco, incluidos los crustáceos y moluscos."},
+            {"tipo_intolerancia": "Peanut", "descripcion": "Reacción a productos derivados del cacahuete, como la mantequilla de cacahuete."},
+            {"tipo_intolerancia": "Grain", "descripcion": "Reacción a productos derivados de granos enteros y refinados."},
             {"tipo_intolerancia": "Gluten", "descripcion": "Sensibilidad o intolerancia a productos que contienen gluten, como el trigo, la cebada y el centeno."},
-            {"tipo_intolerancia": "Huevo", "descripcion": "Reacción a los huevos o productos derivados del huevo."},
-            {"tipo_intolerancia": "Lechería", "descripcion": "Intolerancia o alergia a los productos lácteos, incluyendo la leche y el queso."},
-            {"tipo_intolerancia": "Soja", "descripcion": "Reacción a productos que contienen soja o derivados."},
-            {"tipo_intolerancia": "Sulfito", "descripcion": "Sensibilidad a los sulfitos, que son conservantes comunes en alimentos y bebidas."},
-            {"tipo_intolerancia": "Nuez de árbol", "descripcion": "Reacción a diferentes tipos de nueces, incluyendo almendras, nueces de Brasil, anacardos, etc."},
+            {"tipo_intolerancia": "Egg", "descripcion": "Reacción a los huevos o productos derivados del huevo."},
+            {"tipo_intolerancia": "Dairy", "descripcion": "Intolerancia o alergia a los productos lácteos, incluyendo la leche y el queso."},
+            {"tipo_intolerancia": "Soy", "descripcion": "Reacción a productos que contienen soja o derivados."},
+            {"tipo_intolerancia": "Sulfite", "descripcion": "Sensibilidad a los sulfitos, que son conservantes comunes en alimentos y bebidas."},
+            {"tipo_intolerancia": "Tree Nut", "descripcion": "Reacción a diferentes tipos de nueces, incluyendo almendras, nueces de Brasil, anacardos, etc."},
             {"tipo_intolerancia": "Trigo", "descripcion": "Intolerancia o sensibilidad a los productos derivados del trigo."},
-            {"tipo_intolerancia": "Sésamo", "descripcion": "Reacción a productos que contienen semillas de sésamo o derivados del sésamo."},
+            {"tipo_intolerancia": "Wheat", "descripcion": "Reacción a productos que contienen semillas de sésamo o derivados del sésamo."},
         ]
     
       # Crear Dietas predeterminadas

@@ -1,0 +1,109 @@
+
+.contener{
+    display: flex;
+    flex-direction: column;
+}
+
+.contenedor{
+
+width: 80%;
+
+margin:30px;
+
+display: flex;
+align-items: center;
+flex-direction: column;
+
+}
+
+.contenedor>.formulario{
+    width: 80%;
+    height: 80%;
+    display: flex;
+    align-items:flex-start;
+    flex-direction: column;
+}
+
+.contenedor>.formulario>.filter{
+    margin: 30px;
+}
+
+.filter>.collapse>.card{
+    width: 100%;
+}
+
+.formulario>.filter>.d-inline-flex>.buscar{
+    margin-right: 30px;
+}
+
+.bto {
+    text-decoration: none;
+    background-color: rgb(172, 172, 177);
+    border-radius: 20px;
+    color: black;
+    font-size: 0.9rem;
+    padding: 0.4rem 0.6rem;
+}
+
+@media (max-width: 876px) {
+
+    .contenedor>.formulario{
+        width: 100%;
+        height: 80%;
+   
+    }
+
+    /* Reducir el tamaño de las imágenes de las tarjetas en pantallas pequeñas */
+    .card img {
+        
+        height: 100px;
+    }
+     /* Aumentar margen inferior de los filtros para mayor espacio */
+     .filter p {
+        margin-bottom: 1rem;
+    }
+    /* Ajuste general para texto y botones */
+    .card-title {
+        font-size: 1rem;
+    }
+    .card-text {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .filter{
+        font-size: 0.8rem;
+    }
+    .filter>.collapse{
+        font-size: 0.5rem;
+    }
+    /* Reducir el tamaño de las imágenes de las tarjetas en pantallas pequeñas */
+    .card img {
+        height: 120px;
+    }
+    /* Aumentar margen inferior de los filtros para mayor espacio */
+    .filter p {
+        margin-bottom: 1rem;
+    }
+    /* Ajuste general para texto y botones */
+    .card-title {
+        font-size: 0.9rem;
+    }
+    .card-text {
+        font-size: 0.7rem;
+    }
+    .bto {
+
+        font-size: 0.7rem;
+        padding: 0.4rem 0.6rem;
+    }
+
+    .collapse > .card > .row > .col-6 > input {
+        width: 10px;  /* Ajusta el tamaño según tus necesidades */
+        height: 10px; /* Ajusta el tamaño según tus necesidades */
+        margin-top: 15px;
+    }
+    
+
+}

@@ -1,0 +1,329 @@
+{% extends "saborG/layout.html" %}
+{% load static %}
+
+{% block lick %}
+<link rel="stylesheet" href="{% static 'saborG/CSS/principal.css' %}">
+{% endblock %}
+
+
+{% block main %}
+<div class="contener">
+
+    <div class="contenedor">
+        <h3>Buscar recetas aleatorias</h3>
+        <form class="formulario" action="" method="get">
+
+            <div class="filter">
+                <p class="d-inline-flex">
+                    <input class="buscar" type="submit" value="Buscar">
+                    <button class="btn btn-secondary" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+                        filtrar por:
+                    </button>
+                </p>
+                <div class="collapse" id="collapseExample">
+                    <div class="card card-body">
+                        <div class="row">
+                            <!-- Opciones de filtro -->
+                            <div class="col-6 col-sm-4">
+                                <input class="inii" type="radio" name="categoria" id="codo1" value="Moda">
+                                <label for="codo1">Moda</label>
+                            </div>
+                             <!--+++++++++++++++++++++++++++++++++++++++++++++++-->
+                            <div class="col-6 col-sm-4">
+                                <input type="radio" name="categoria" id="codo2" value="Electronico">
+                                <label for="codo2">Electrónico</label>
+                                <!--============================================================-->
+                                <i class="fa-duotone fa-solid fa-circle-question" data-bs-toggle="modal"
+                                    data-bs-target="#exampleModal"></i>
+                                    
+                                <div class="modal fade" id="exampleModal" tabindex="-1"
+                                    aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog modal-dialog-centered">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="exampleModalLabel">Título del Modal</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                    aria-label="Close"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <p>Este es un ejemplo de un modal centrado en Bootstrap. Puedes usar
+                                                    este espacio para mostrar contenido informativo, instrucciones, o
+                                                    cualquier tipo de mensaje que desees presentar en una ventana
+                                                    emergente.</p>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary"
+                                                    data-bs-dismiss="modal">Cerrar</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                  <!--============================================================-->
+                            </div>
+                              <!--+++++++++++++++++++++++++++++++++++++++++++++++-->
+                            <div class="col-6 col-sm-4">
+                                <input type="radio" name="categoria" id="codo3" value="Inmobiliario">
+                                <label for="codo3">Inmobiliario</label>
+                            </div>
+                            <div class="col-6 col-sm-4">
+                                <input type="radio" name="categoria" id="codo4" value="Herramientas">
+                                <label for="codo4">Herramientas</label>
+                            </div>
+                            <div class="col-6 col-sm-4">
+                                <input type="radio" name="categoria" id="codo5" value="Vehiculo">
+                                <label for="codo5">Vehículo</label>
+                            </div>
+                            <div class="col-6 col-sm-4">
+                                <input type="radio" name="categoria" id="codo6" value="Juegos">
+                                <label for="codo6">Juegos</label>
+                            </div>
+                            <div class="col-6 col-sm-4">
+                                <input type="radio" name="categoria" id="codo7" value="Otros">
+                                <label for="codo7">Otros</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="row justify-content-center">
+                    <!-- Tarjeta 1 -->
+                    <div class="col-12 col-sm-6 col-md-4 mb-3">
+                        <div class="card card-custom">
+                            <img src="https://via.placeholder.com/300x180" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Card title</h5>
+                                <p class="card-text">Some quick example text to build on the card title and make up
+                                    the bulk of the card's content.</p>
+                                <a href="#" class="bto">Go somewhere</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 2 -->
+                    <div class="col-12 col-sm-6 col-md-4 mb-3  d-none d-sm-block">
+                        <div class="card card-custom">
+                            <img src="https://via.placeholder.com/300x180" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Card title</h5>
+                                <p class="card-text">Some quick example text to build on the card title and make up
+                                    the bulk of the card's content.</p>
+                                <a href="#" class="bto">Go somewhere</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 3 -->
+                    <div class="col-12 col-sm-6 col-md-4 mb-3  d-none d-sm-block">
+                        <div class="card card-custom">
+                            <img src="https://via.placeholder.com/300x180" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Card title</h5>
+                                <p class="card-text">Some quick example text to build on the card title and make up
+                                    the bulk of the card's content.</p>
+                                <a href="#" class="bto">Go somewhere</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="contenedor">
+        <h3>Buscar recetas por dietas</h3>
+        <form class="formulario" action="" method="get">
+
+            <div class="filter">
+                <p class="d-inline-flex">
+                    <input class="buscar" type="submit" value="Buscar">
+                    <button class="btn btn-secondary" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+                        filtrar por:
+                    </button>
+                </p>
+                <div class="collapse" id="collapseExample">
+                    <div class="card card-body">
+                        <div class="row">
+                            <!-- Opciones de filtro -->
+                            <div class="col-6 col-sm-4">
+                                <input type="radio" name="categoria" id="codo1" value="Moda">
+                                <label for="codo1">Moda</label>
+                            </div>
+                            <div class="col-6 col-sm-4">
+                                <input type="radio" name="categoria" id="codo2" value="Electronico">
+                                <label for="codo2">Electrónico</label>
+                            </div>
+                            <div class="col-6 col-sm-4">
+                                <input type="radio" name="categoria" id="codo3" value="Inmobiliario">
+                                <label for="codo3">Inmobiliario</label>
+                            </div>
+                            <div class="col-6 col-sm-4">
+                                <input type="radio" name="categoria" id="codo4" value="Herramientas">
+                                <label for="codo4">Herramientas</label>
+                            </div>
+                            <div class="col-6 col-sm-4">
+                                <input type="radio" name="categoria" id="codo5" value="Vehiculo">
+                                <label for="codo5">Vehículo</label>
+                            </div>
+                            <div class="col-6 col-sm-4">
+                                <input type="radio" name="categoria" id="codo6" value="Juegos">
+                                <label for="codo6">Juegos</label>
+                            </div>
+                            <div class="col-6 col-sm-4">
+                                <input type="radio" name="categoria" id="codo7" value="Otros">
+                                <label for="codo7">Otros</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="row justify-content-center">
+                    <!-- Tarjeta 1 -->
+                    <div class="col-12 col-sm-6 col-md-4 mb-3">
+                        <div class="card card-custom">
+                            <img src="https://via.placeholder.com/300x180" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Card title</h5>
+                                <p class="card-text">Some quick example text to build on the card title and make up
+                                    the bulk of the card's content.</p>
+                                <a href="#" class="bto">Go somewhere</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 2 -->
+                    <div class="col-12 col-sm-6 col-md-4 mb-3  d-none d-sm-block">
+                        <div class="card card-custom">
+                            <img src="https://via.placeholder.com/300x180" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Card title</h5>
+                                <p class="card-text">Some quick example text to build on the card title and make up
+                                    the bulk of the card's content.</p>
+                                <a href="#" class="bto">Go somewhere</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 3 -->
+                    <div class="col-12 col-sm-6 col-md-4 mb-3  d-none d-sm-block">
+                        <div class="card card-custom">
+                            <img src="https://via.placeholder.com/300x180" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Card title</h5>
+                                <p class="card-text">Some quick example text to build on the card title and make up
+                                    the bulk of the card's content.</p>
+                                <a href="#" class="bto">Go somewhere</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="contenedor">
+        <h3>Buscar recetas personalizadas</h3>
+        <form class="formulario" action="" method="get">
+
+            <div class="filter">
+                <p class="d-inline-flex">
+                    <input class="buscar" type="submit" value="Buscar">
+                    <button class="btn btn-secondary" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+                        filtrar por:
+                    </button>
+                </p>
+                <div class="collapse" id="collapseExample">
+                    <div class="card card-body">
+                        <div class="row">
+                            <!-- Opciones de filtro -->
+                            <div class="col-6 col-sm-4">
+                                <input type="radio" name="categoria" id="codo1" value="Moda">
+                                <label for="codo1">Moda</label>
+                            </div>
+                            <div class="col-6 col-sm-4">
+                                <input type="radio" name="categoria" id="codo2" value="Electronico">
+                                <label for="codo2">Electrónico</label>
+                            </div>
+                            <div class="col-6 col-sm-4">
+                                <input type="radio" name="categoria" id="codo3" value="Inmobiliario">
+                                <label for="codo3">Inmobiliario</label>
+                            </div>
+                            <div class="col-6 col-sm-4">
+                                <input type="radio" name="categoria" id="codo4" value="Herramientas">
+                                <label for="codo4">Herramientas</label>
+                            </div>
+                            <div class="col-6 col-sm-4">
+                                <input type="radio" name="categoria" id="codo5" value="Vehiculo">
+                                <label for="codo5">Vehículo</label>
+                            </div>
+                            <div class="col-6 col-sm-4">
+                                <input type="radio" name="categoria" id="codo6" value="Juegos">
+                                <label for="codo6">Juegos</label>
+                            </div>
+                            <div class="col-6 col-sm-4">
+                                <input type="radio" name="categoria" id="codo7" value="Otros">
+                                <label for="codo7">Otros</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="row justify-content-center">
+                    <!-- Tarjeta 1 -->
+                    <div class="col-12 col-sm-6 col-md-4 mb-3">
+                        <div class="card card-custom">
+                            <img src="https://via.placeholder.com/300x180" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Card title</h5>
+                                <p class="card-text">Some quick example text to build on the card title and make up
+                                    the bulk of the card's content.</p>
+                                <a href="#" class="bto">Go somewhere</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 2 -->
+                    <div class="col-12 col-sm-6 col-md-4 mb-3  d-none d-sm-block">
+                        <div class="card card-custom">
+                            <img src="https://via.placeholder.com/300x180" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Card title</h5>
+                                <p class="card-text">Some quick example text to build on the card title and make up
+                                    the bulk of the card's content.</p>
+                                <a href="#" class="bto">Go somewhere</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 3 -->
+                    <div class="col-12 col-sm-6 col-md-4 mb-3  d-none d-sm-block">
+                        <div class="card card-custom">
+                            <img src="https://via.placeholder.com/300x180" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Card title</h5>
+                                <p class="card-text">Some quick example text to build on the card title and make up
+                                    the bulk of the card's content.</p>
+                                <a href="#" class="bto">Go somewhere</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+</div>
+{% endblock %}
+
+<!--scrip que se usan en esta plantilla en especifico-->
+{% block script %}
+<script src="{% static 'saborG/JS/principal.js' %}"></script>
+{% endblock %}

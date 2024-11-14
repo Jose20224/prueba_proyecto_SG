@@ -1,8 +1,9 @@
+
 from django.shortcuts import render,redirect
 from django.urls import reverse
 from django.http import HttpResponse, HttpResponseRedirect
 from .service import spoonacular
-from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth import authenticate,logout,login as auth_login
 from .models import User,complemento_usuarios
 from django.shortcuts import get_object_or_404
 from django.core.mail import send_mail
@@ -14,16 +15,13 @@ import random
 # Create your views here.
 
 def index(request):
-    us = User.objects.filter(username = 'pepe')
-    print(us)
-    for i in us:
-        print(i.id)
+   
     
     return render(request,'saborG/index.html')
 
+def index_logiado(request):
+    return render(request,'saborG/index_logiado.html')
 
-
-from django.contrib.auth import login as auth_login  # Cambiamos el nombre para evitar conflicto con el nombre de la vista
 
 def login(request):
     if request.method == "POST":
@@ -38,7 +36,7 @@ def login(request):
             # Verificar si el usuario está activo
             if  activo.estado == 'Activo':
                 auth_login(request, user)  # Usamos auth_login para evitar conflicto de nombres
-                return HttpResponseRedirect(reverse("index"))
+                return HttpResponseRedirect(reverse("principal"))
             else:
                 # Si el usuario no está activo, redirigir a la página de confirmación de código
                 return render(request, 'saborG/confirmar_codigo.html', {
@@ -95,6 +93,17 @@ def registrarse(request):
                 codigo_activacion = codigo_activacion
             )
             complemento_usuario.save()
+
+
+            subject = 'codigo de verificacion'
+            message = f'Para poder confirmar el correo electronico se le mando un codigo para verificar en su primer inicio de sesion \n este es su codigo de verificacion: {codigo_activacion}'
+            destina = email
+            email_from = settings.EMAIL_HOST_USER
+            recipient_list = [destina]
+            
+            send_mail(subject, message, email_from, recipient_list)
+
+
         except IntegrityError:
             return render(request, "saborG/registrarse.html", {
                 "message": "Username already taken."
@@ -124,7 +133,7 @@ def confirmar_codigo(request):
                 compl.save()
                
                 auth_login(request, user)
-                return redirect('index')
+                return redirect('principal')
             else:
                
                 return render(request, 'saborG/confirmar_codigo.html', {
@@ -142,31 +151,9 @@ def confirmar_codigo(request):
         return render(request, 'saborG/confirmar_codigo.html')
 
 
-# def login(request):
-#     if request.method == "POST":
 
-
-#         return HttpResponseRedirect(reverse('index'))
-
-#     else:
-#         return render(request,'saborG/login.html')
-
-
-# def registrarse(request):
-
-#     #genera condigo de 8 digitos
-#     caracteres = string.ascii_letters + string.digits
-#     Digitos8 = "".join(random.choice(caracteres) for i in range(8))
-#     print(Digitos8)
-#     return render(request,'saborG/registrarse.html')
-
-
-def Buscar_recetas(request):
-
-    valor = spoonacular.obtener_recetas_random()
-    print(valor)
-    return render(request,'saborG/Buscar_recetas.html',{'valor':valor})
-
+def perfil(request):
+    return render(request,'saborG/perfil.html')
 
 
 
@@ -177,30 +164,14 @@ def recuperar_cuenta(request,val):
 def recuperar_contra(request):
     return render(request,'saborG/recuperar_contra.html')
 
+def Buscar_recetas(request):
 
-
-
-
-
-
-def prueba(request):
-    if request.method == 'POST':
-        subject = 'prueba de envio de verificacion'
-        message = request.POST['texto']
-        destina = request.POST['gma']
-        email_from = settings.EMAIL_HOST_USER
-        recipient_list = [destina]
-        
-        send_mail(subject, message, email_from, recipient_list)
-        return render(request,'saborG/index.html',{'mens':'se mando correctamente'})
-
+    valor = spoonacular.obtener_recetas_random()
+    print(valor)
+    return render(request,'saborG/Buscar_recetas.html',{'valor':valor})
 
 
 
 def recetas(request,i):
-    consulta = request.GET.get('consulta', 'pasta')  # Ejemplo de consulta
-    diet = request.GET.get('diet', None)
-    intolerances = request.GET.getlist('intolerances', None)
-    recetas = spoonacular.buscar_recetas(consulta, diet, intolerances)
-    print(i)
-    return render(request,'saborG/recetas.html',{'recetas':recetas})
+   
+    return render(request,'saborG/recetas.html')
