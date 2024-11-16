@@ -32,6 +32,13 @@ class Dieta(models.Model):
 
     def __str__(self):
         return self.tipo_dieta
+    
+class TipComida(models.Model):
+    tipo_comida = models.CharField(max_length=120)
+    descripcion = models.CharField(max_length=255)
+
+    def __str__(self):
+        return self.tipo_comida
 
 class UserIntolerancia(models.Model):
     usuario = models.ForeignKey(User, on_delete=models.CASCADE)
@@ -39,6 +46,14 @@ class UserIntolerancia(models.Model):
 
     class Meta:
         unique_together = ('usuario', 'intolerancia')
+
+class Userdieta(models.Model):
+    usuario = models.ForeignKey(User, on_delete=models.CASCADE)
+    dieta = models.ForeignKey(Dieta, on_delete=models.CASCADE)
+
+    class Meta:
+        unique_together = ('usuario', 'dieta')
+
 
 class RecetaUser(models.Model):
     titulo_receta = models.CharField(max_length=50)

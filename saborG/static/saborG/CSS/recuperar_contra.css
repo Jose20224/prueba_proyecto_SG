@@ -78,7 +78,7 @@
     border-radius: 20px;
     font-size: 15px;
     transition: background-color 0.3s;
-    width: 45%;
+    width: 50%;
     margin-top: 10px;
 }
 
@@ -114,4 +114,98 @@
 
 .links>span> a:hover {
     text-decoration: underline;
+}
+
+
+@media (max-width: 876px) {
+
+    .container {
+        height: 40rem;
+    }
+    
+.form-section>.formulario{
+    width: 100%;
+    margin-top: 10px;
+}
+
+    .form-section h2{
+        font-size: 25px;
+        margin-left: 25%;
+    }
+
+    .links{
+        font-size: 13px;
+        margin-top: 5px;
+    }
+
+    .links>span{
+        margin-top: 20px;
+    }
+    
+    .links>span> a {
+       
+        font-size: 14px;
+    }
+
+    .form-section button {
+        font-size: 13px;
+        width: 60%;
+    }
+    .form-section>.formulario>.elementos> label {
+        font-size: 15px;
+    }
+    .form-section>.formulario>.elementos> input {
+        font-size: 10px;
+        width: 60%;
+    }
+}
+
+@media (max-width: 576px) {
+
+.container{
+    height: 30rem;
+}
+
+.form-section {
+    width: 70%;
+    height: 45%;
+}
+
+    .form-section h2{
+        font-size: 16px;
+        margin-left: 15%;
+    }
+
+    .links{
+        font-size: 8px;
+        margin-top: 5px;
+        position: relative;
+        left: 30px;
+    }
+
+    .links>span{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 15px;
+        width: 80%;
+    }
+    
+    .links>span> a {
+       
+        font-size: 8px;
+    }
+
+    .form-section button {
+        font-size: 7px;
+        width: 80%;
+    }
+    .form-section>.formulario>.elementos> label {
+        font-size: 10px;
+    }
+    .form-section>.formulario>.elementos> input {
+        font-size: 8px;
+        width: 90%;
+    }
+
 }

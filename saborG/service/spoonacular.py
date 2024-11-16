@@ -59,7 +59,7 @@ def buscar_recetas(consulta, diet=None, intolerances=None):
 def obtener_recetas_random():
     params = {
         "apiKey": API_KEY,
-        "number": 1,  # Máximo de 5 recetas aleatorias
+        "number": 3,  # Máximo de 5 recetas aleatorias
         'diet':'vegetarian'
     }
     response = requests.get(BASE_URL_Ramndo, params=params)

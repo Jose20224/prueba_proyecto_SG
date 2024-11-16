@@ -8,6 +8,7 @@ urlpatterns =[
     path('login',views.login,name='login'),
     path('registrarse',views.registrarse,name='registrarse'),
     path('logout',views.logout_view,name='logout'),
+    path ('mi_lista',views.mi_lista,name='mi_lista'),
     path('confirmar_codigo',views.confirmar_codigo,name='confirmar_codigo'),
     path('recuperar_contra',views.recuperar_contra,name='recuperar_contra'),
     path('recuperar_cuenta/<str:val>',views.recuperar_cuenta,name='recuperar_cuenta'),

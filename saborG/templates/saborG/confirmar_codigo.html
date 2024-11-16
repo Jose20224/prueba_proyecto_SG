@@ -2,7 +2,8 @@
 {% load static %}
 
 {% block lick %}
-     <link rel="stylesheet" href="{% static 'saborG/CSS/recuperar_contra.css' %}"> 
+     <link rel="stylesheet" href="{% static 'saborG/CSS/recuperar_contra.css' %}">
+     
 {% endblock %}
 
 
@@ -12,13 +13,12 @@
 <div class="container">
     <div class="form-section">
         <h2>codigo de confirmacion</h2>
-        {{username}}
         <form class="formulario" action="{% url 'confirmar_codigo'  %}" method="post">
             {% csrf_token %}
             <div class="elementos">
 
                 <label for="text">codigo</label>
-                <input type="text" id="text" name="codigo" required>
+                <input type="text" id="text" name="codigo" placeholder="Codigo" required>
                 <input type="hidden" name="username" value="{{ username }}">
                 
             </div>
@@ -27,7 +27,10 @@
                 <button type="submit">enviar codigo</button>
             </div>
         </form>
-        <span class="mensaje">{{message}}</span>
+        
+        <div class="alert alert-danger" role="alert">
+            {{message}}
+          </div>
     </div>
 </div>
 

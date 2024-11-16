@@ -10,15 +10,136 @@
 
 <div class="profile-container">
     <div class="profile-header">
-        <img src="path/to/profile-image.jpg" alt="Foto de perfil" class="profile-img">
+        <img src="{% static 'saborG/ICON/1.png' %}" alt="Foto de perfil" class="profile-img">
         <div class="profile-info">
             <h1>Nombre del Usuario</h1>
-            <p class="username">@username</p>
-            <p class="bio">Apasionado por la cocina internacional. Amante de la comida casera y saludable.</p>
-            <button class="edit-button">Editar Perfil</button>
+            <p class="username">{{usuariodato.username}}</p>
+            <button class="edit-button" data-bs-toggle="collapse" data-bs-target="#collapseExample"
+                aria-expanded="false" aria-controls="collapseExample">Editar Perfil</button>
         </div>
     </div>
-    
+
+    <div class="collapse" id="collapseExample">
+
+        <div class="perfil-editar">
+            <div class="perfil_cambios">
+                <label for="cambiar_nombre">Cambiar Nombre de Usuario: </label><input type="text" placeholder="Nuevo Nombre" id="cambiar_nombre">
+            </div>
+            <div class="perfil_cambios">
+                <label for="contra_cambiar">Cambiar contraseña: </label><input type="password" placeholder="********" id="contra_cambiar">
+            </div>
+        </div>
+
+
+        <div class="botonesss">
+            <button class="edit-button" data-bs-toggle="collapse" data-bs-target="#collapseExample_dieta"
+                aria-expanded="false" aria-controls="collapseExample">Editar las dietas</button>
+
+            <button class="edit-button" data-bs-toggle="collapse" data-bs-target="#collapseExample_intole"
+                aria-expanded="false" aria-controls="collapseExample">Editar las Intolerancias</button>
+        </div>
+ <!--====================================-->
+        <div class="collapse" id="collapseExample_dieta">
+            <span>Seleccione las dietas de su preferencia</span>
+            <div class="card card-body">
+                <div class="row">
+                   
+                    
+                    {% for diett in dieta %}
+                    <div class="col-6 col-sm-4">
+                    {% if diett.id == dieta_id.dieta_id %}
+                    <input type="checkbox" name="categoria" id="valor{{forloop.counter}}" value="{{diett.tipo_dieta}}"
+                        checked>
+                    {% else %}
+                    <input type="checkbox" name="categoria" id="valor{{forloop.counter}}" value="{{diett.tipo_dieta}}">
+                    {% endif %}
+                    <label for="valor{{forloop.counter}}">{{diett.tipo_dieta}}</label>
+                    <!--============================================================-->
+                    <i class="fa-duotone fa-solid fa-circle-question" data-bs-toggle="modal"
+                        data-bs-target="#exampleModal{{forloop.counter}}"></i>
+
+                    <div class="modal fade" id="exampleModal{{forloop.counter}}" tabindex="-1"
+                        aria-labelledby="exampleModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="exampleModalLabel">{{diett.tipo_dieta}}</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <p>{{diett.descripcion}}</p>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary"
+                                        data-bs-dismiss="modal">Cerrar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                 </div>
+                    {% empty %}
+                    <h4>No hay Dietas disponibles</h4>
+
+                    {% endfor %}
+               
+                    <!--============================================================-->
+                </div>
+            </div>
+        </div>
+        <!--====================================-->
+        <div class="collapse" id="collapseExample_intole">
+            <span>Seleccione las Intolerancias de alimentos que posee</span>
+            <div class="card card-body">
+                <div class="row">
+                   
+                    
+                    {% for intolee in intole %}
+                    <div class="col-6 col-sm-4">
+                    {% if intolee.id == dieta_id.dieta_id %}
+                    <input type="checkbox" name="categoria" id="valor{{forloop.counter}}" value="{{diett.tipo_dieta}}"
+                        checked>
+                    {% else %}
+                    <input type="checkbox" name="categoria" id="valor{{forloop.counter}}" value="{{diett.tipo_dieta}}">
+                    {% endif %}
+                    <label for="valor{{forloop.counter}}">{{intolee.tipo_intolerancia}}</label>
+                    <!--============================================================-->
+                    <i class="fa-duotone fa-solid fa-circle-question" data-bs-toggle="modal"
+                        data-bs-target="#exampleModal_intolera{{forloop.counter}}"></i>
+
+                    <div class="modal fade" id="exampleModal_intolera{{forloop.counter}}" tabindex="-1"
+                        aria-labelledby="exampleModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="exampleModalLabel">{{intolee.tipo_intolerancia}}</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <p>{{intolee.descripcion}}</p>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary"
+                                        data-bs-dismiss="modal">Cerrar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                    {% empty %}
+                    <h4>No hay Dietas disponibles</h4>
+
+                    {% endfor %}
+               
+                    <!--============================================================-->
+                </div>
+            </div>
+        </div>
+ <!--====================================-->
+    </div>
+
+
     <div class="profile-links">
         <a href="#">Recetas Favoritas</a>
         <a href="#">Recetas Recientes</a>
@@ -27,10 +148,39 @@
 
     <div class="profile-details">
         <h2>Información Personal</h2>
-        <p><strong>Email:</strong> usuario@example.com</p>
-        <p><strong>Ubicación:</strong> Managua, Nicaragua</p>
-        <p><strong>Dietas:</strong> Vegetariana</p>
-        <p><strong>Intolerancias:</strong> Lactosa, Gluten</p>
+        <p><strong>Email:</strong> {{usuariodato.email}}</p>
+        <p><strong>Dietas: </strong>
+            {% for die in dieta %}
+
+            {% if dieta_id == '' %}
+            Nose han escogido ninguna dieta
+            {% else %}
+            {% if die.id == dieta_id.dieta_id %}
+            die.tipo_dieta ,
+            {% endif %}
+            {% endif %}
+            {% empty %}
+
+        <h4>Nose han escogido ninguna dieta</h4>
+
+        {% endfor %}
+        </p>
+        <p><strong>Intolerancias: </strong>
+            {% for into in intole %}
+
+            <!-- {% if dieta_id == '' %}
+              Nose han escogido ninguna dieta
+            {% else %} -->
+            {% if into.id == intolerancia_id.intolerancia_id %}
+            into.tipo_dieta ,
+            {% endif %}
+            <!-- {% endif %} -->
+            {% empty %}
+
+        <h4>Nose han escogido ninguna dieta</h4>
+
+        {% endfor %}
+        </p>
     </div>
 
     <div class="profile-favorites">

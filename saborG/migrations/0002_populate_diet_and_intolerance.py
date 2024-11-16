@@ -37,6 +37,8 @@ def populate_diet_and_intolerance(apps, schema_editor):
             {"tipo_intolerancia": "Wheat", "descripcion": "Reacción a productos que contienen semillas de sésamo o derivados del sésamo."},
         ]
     
+
+
       # Crear Dietas predeterminadas
     for dieta in dietas_predeterminadas:
         Dieta.objects.get_or_create(tipo_dieta=dieta["tipo_dieta"], defaults={"descripcion": dieta["descripcion"]})
@@ -44,8 +46,6 @@ def populate_diet_and_intolerance(apps, schema_editor):
     # Crear Intolerancias predeterminadas
     for intolerancia in intolerancias_predeterminadas:
         Intolerancia.objects.get_or_create(tipo_intolerancia=intolerancia["tipo_intolerancia"], defaults={"descripcion": intolerancia["descripcion"]})
-
-
 
 
 class Migration(migrations.Migration):

@@ -7,6 +7,24 @@
     
 }
 
+.perfil_cambios{
+    height: 50px;
+    margin-bottom: 10px;
+}
+
+.perfil_cambios label{
+    margin: 10px 20px 0px 10px;
+}
+
+.collapse{
+    margin-top: 20px;
+}
+
+.collapse span{
+    font-size: larger;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
 .profile-header {
     display: flex;
     align-items: center;
@@ -24,12 +42,12 @@
 }
 
 .profile-info h1 {
-    font-size: 22px;
+    font-size: 26px;
     color: #333;
 }
 
 .username {
-    font-size: 14px;
+    font-size: 28px;
     color: #666;
     margin: 4px 0;
 }
@@ -123,4 +141,34 @@
 .recipe-desc {
     font-size: 12px;
     color: #777;
+}
+
+
+@media (max-width: 576px) {
+    .collapse span{
+        font-size: 0.8rem;
+    }
+
+    .collapse .botonesss{
+        margin: 20px 10px 10px 0px;
+    }
+
+    .collapse .botonesss>.edit-button{
+        margin: 10px;
+    }
+
+    .collapse >.card{
+        font-size: 0.5rem;
+    }
+
+    .collapse > .card > .row > .col-6 > .fa-duotone {
+        margin: 5px 10px 5px 10px;
+    }
+    
+    .collapse > .card > .row > .col-6 > input {
+        width: 10px;  /* Ajusta el tamaño según tus necesidades */
+        height: 10px; /* Ajusta el tamaño según tus necesidades */
+        margin-top: 15px;
+    }
+
 }

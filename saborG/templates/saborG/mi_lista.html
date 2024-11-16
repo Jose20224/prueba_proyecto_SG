@@ -1,0 +1,135 @@
+{% extends "saborG/layout.html" %}
+{% load static %}
+
+{% block lick %}
+     <link rel="stylesheet" href="{% static 'saborG/CSS/principal.css' %}"> 
+     <link rel="stylesheet" href="{% static 'saborG/CSS/mi_lista.css' %}"> 
+{% endblock %}
+
+
+<!-- contenido del index -->
+{% block main %}
+
+<div class="contener">
+
+    <div class="contenedor">
+        <div class="crearLista">
+            <h3>Compartir Receta con la comunudad</h3>
+        </div>
+        <form class="formulario" action="" method="get">
+
+            
+
+            
+        </form>
+    </div>
+
+    <div class="contenedor">
+        <div class="titulo_buscador">
+
+        <h3>Recetas Favoritas</h3>
+       </div>
+        <form class="formulario" action="" method="get">
+
+            <div class="filter">
+                <p class="d-inline-flex">
+                    <input class="buscar" type="submit" value="Buscar">
+                    <button class="btn btn-secondary" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapseExample2" aria-expanded="false" aria-controls="collapseExample2">
+                        filtrar por:
+                    </button>
+                </p>
+                <div class="collapse" id="collapseExample2">
+                    <div class="card card-body">
+                        <div class="row">
+                            <!-- Opciones de filtro -->
+                            <div class="col-6 col-sm-4">
+                                <input type="checkbox" name="categoria" id="codo1" value="Moda" checked>
+                                <label for="codo1">Moda</label>
+                            </div>
+                            <div class="col-6 col-sm-4">
+                                <input type="checkbox" name="categoria" id="codo2" value="Electronico">
+                                <label for="codo2">Electrónico</label>
+                            </div>
+                            <div class="col-6 col-sm-4">
+                                <input type="checkbox" name="categoria" id="codo3" value="Inmobiliario">
+                                <label for="codo3">Inmobiliario</label>
+                            </div>
+                            <div class="col-6 col-sm-4">
+                                <input type="checkbox" name="categoria" id="codo4" value="Herramientas">
+                                <label for="codo4">Herramientas</label>
+                            </div>
+                            <div class="col-6 col-sm-4">
+                                <input type="checkbox" name="categoria" id="codo5" value="Vehiculo">
+                                <label for="codo5">Vehículo</label>
+                            </div>
+                            <div class="col-6 col-sm-4">
+                                <input type="checkbox" name="categoria" id="codo6" value="Juegos">
+                                <label for="codo6">Juegos</label>
+                            </div>
+                            <div class="col-6 col-sm-4">
+                                <input type="checkbox" name="categoria" id="codo7" value="Otros">
+                                <label for="codo7">Otros</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="row justify-content-center">
+                    <!-- Tarjeta 1 -->
+                    <div class="col-9 col-sm-6 col-md-4 mb-3">
+                        <div class="card card-custom">
+                            <img src="https://via.placeholder.com/300x180" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Card title</h5>
+                                <p class="card-text">Some quick example text to build on the card title and make up
+                                    the bulk of the card's content.</p>
+                                <a href="#" class="bto">Go somewhere</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 2 -->
+                    <div class="col-9 col-sm-6 col-md-4 mb-3  d-none d-sm-block">
+                        <div class="card card-custom">
+                            <img src="https://via.placeholder.com/300x180" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Card title</h5>
+                                <p class="card-text">Some quick example text to build on the card title and make up
+                                    the bulk of the card's content.</p>
+                                <a href="#" class="bto">Go somewhere</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 3 -->
+                    <div class="col-9 col-sm-6 col-md-4 mb-3  d-none d-sm-block">
+                        <div class="card card-custom">
+                            <img src="https://via.placeholder.com/300x180" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Card title</h5>
+                                <p class="card-text">Some quick example text to build on the card title and make up
+                                    the bulk of the card's content.</p>
+                                <a href="#" class="bto">Go somewhere</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+   
+
+</div>
+
+
+{% endblock %}
+
+
+<!--scrip que se usan en esta plantilla en especifico-->
+{% block script %}
+    
+{% endblock %}

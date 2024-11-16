@@ -4,7 +4,7 @@ from django.urls import reverse
 from django.http import HttpResponse, HttpResponseRedirect
 from .service import spoonacular
 from django.contrib.auth import authenticate,logout,login as auth_login
-from .models import User,complemento_usuarios
+from .models import User,complemento_usuarios,Dieta,TipComida,RecetasUserDieta,UserIntolerancia,Userdieta,Intolerancia
 from django.shortcuts import get_object_or_404
 from django.core.mail import send_mail
 from django.conf import settings
@@ -15,12 +15,20 @@ import random
 # Create your views here.
 
 def index(request):
-   
     
     return render(request,'saborG/index.html')
 
+
 def index_logiado(request):
-    return render(request,'saborG/index_logiado.html')
+
+    tipo_comida = TipComida.objects.all()
+    dietas = Dieta.objects.all()
+    
+    receta = spoonacular.obtener_recetas_random()
+
+
+
+    return render(request,'saborG/index_logiado.html',{'dieta':dietas,'randomR':receta,'tipo_comida':tipo_comida})
 
 
 def login(request):
@@ -153,7 +161,13 @@ def confirmar_codigo(request):
 
 
 def perfil(request):
-    return render(request,'saborG/perfil.html')
+    valor = request.user
+    dieta_id = Userdieta.objects.filter(usuario_id = valor.id)
+    instolerancia_id = UserIntolerancia.objects.filter(usuario_id = valor.id)
+    dieta = Dieta.objects.all()
+    intole = Intolerancia.objects.all()
+
+    return render(request,'saborG/perfil.html',{'usuariodato':valor,'dieta_id':dieta_id,'dieta':dieta,'intolerancia_id':instolerancia_id,'intole':intole})
 
 
 
@@ -170,6 +184,10 @@ def Buscar_recetas(request):
     print(valor)
     return render(request,'saborG/Buscar_recetas.html',{'valor':valor})
 
+
+
+def mi_lista(request):
+    return render(request,'saborG/mi_lista.html')
 
 
 def recetas(request,i):

@@ -21,17 +21,17 @@
     <nav class="navbar navbar-expand-lg">
       <div class="container-fluid">
         <!-- Sección Izquierda -->
-        <div class="navbar-brand d-flex align-items-center izquierda" >
+        <div class="navbar-brand d-flex align-items-center izquierda">
           <img class="imagen" src="{% static 'saborG/ICON/logo.png' %}" alt="...">
           <h1 class="titulo ms-2">Sabor Global</h1>
         </div>
-
+    
         <!-- Botón de menú para pantallas pequeñas -->
         <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar"
           aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
-
+    
         <!-- Menú Offcanvas que aparece en pantallas pequeñas -->
         <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
           <div class="offcanvas-header">
@@ -42,21 +42,21 @@
           <div class="offcanvas-body">
             <!-- Menú Centro -->
             <div class="navbar-nav mx-auto centro">
-              <ul class="navbar-nav flex-row">
+              <ul class="lista">
                 {% if user.is_authenticated %}
                 <li class="nav-item"><a class="nav-link link" href="{% url 'principal' %}">Inicio</a></li>
                 <li class="nav-item"><a class="nav-link link" href="#">Recetas de la comunidad</a></li>
-                <li class="nav-item"><a class="nav-link link" href="#">Mi lista</a></li>
+                <li class="nav-item"><a class="nav-link link" href="{% url 'mi_lista' %}">Mi lista</a></li>
                 {% else %}
                 <li class="nav-item"><a class="nav-link link" href="{% url 'index' %}">Inicio</a></li>
                 <li class="nav-item"><a class="nav-link link" href="{% url 'Buscar_recetas' %}">Buscar recetas</a></li>
                 {% endif %}
               </ul>
             </div>
-
+    
             <!-- Menú Derecha -->
             <div class="navbar-nav derecha">
-              <ul class="navbar-nav flex-row">
+              <ul class="lista">
                 {% if user.is_authenticated %}
                 <li class="nav-item"><a class="nav-link link" href="{% url 'perfil' %}">Mi perfil</a></li>
                 <li class="nav-item"><a class="nav-link link" href="{% url 'logout' %}">Log Out</a></li>
@@ -70,6 +70,7 @@
         </div>
       </div>
     </nav>
+    
 
 
   </header>
