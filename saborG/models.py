@@ -83,14 +83,4 @@ class ComentarioReceta(models.Model):
     def __str__(self):
         return f"Comentario de {self.usuario.username} en la receta ID {self.receta}"
 
-class RecetaSeguida(models.Model):
-    usuario = models.ForeignKey(User, on_delete=models.CASCADE, related_name="recetas_seguidas")
-    receta_id = models.IntegerField()  # ID único de la receta
-    nombre_receta = models.CharField(max_length=255)  # Nombre de la receta
-    url_imagen = models.TextField(blank=True, null=True)  # URL de la imagen (puede ser opcional)
-
-    fecha_seguida = models.DateTimeField(auto_now_add=True)  # Fecha en la que se sigue la receta
-
-    def __str__(self):
-        return f"{self.nombre_receta} seguida por {self.usuario.username}"
 

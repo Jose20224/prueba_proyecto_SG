@@ -18,5 +18,5 @@ urlpatterns =[
     path('perfil',views.perfil,name='perfil'),
     path('codigo',views.codigo,name='codigo'),
     path("toggle_follow_recipe/<int:id_receta>", views.toggle_follow_recipe, name="toggle_follow_recipe"),
-   
+    path('agregar-comentario/', views.agregar_comentario, name='agregar_comentario'),
 ]+ static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

@@ -3,7 +3,7 @@ from django.urls import reverse
 from django.http import HttpResponse, HttpResponseRedirect
 from .service import spoonacular
 from django.contrib.auth import authenticate,logout,login as auth_login
-from .models import User,complemento_usuarios,Dieta,TipComida,UserIntolerancia,Userdieta,Intolerancia,RecetaSeguida
+from .models import User,complemento_usuarios,Dieta,TipComida,UserIntolerancia,Userdieta,Intolerancia,ComentarioReceta
 from django.shortcuts import get_object_or_404
 from django.core.mail import send_mail
 from django.conf import settings
@@ -26,12 +26,14 @@ from django.views.decorators.http import require_POST
 from django.core.mail import EmailMultiAlternatives
 from django.template.loader import render_to_string
 
+from django.contrib.auth.decorators import login_required
+from django.utils.timezone import now
+
+
+
+
 # Almacén temporal para códigos de recuperación
 codigos_recuperacion = {}
-
-
-
-
 
 
 
@@ -411,11 +413,14 @@ def recetas(request, i):
         # Crear una lista de receta_ids seguidas
         receta_ids_seguidas = [receta['receta_id'] for receta in recetas_seguidas]
         
+        comentarios = ComentarioReceta.objects.filter(receta=i).order_by('-fecha_comentario')
+
         # Pasar la receta encontrada y la lista de receta_ids_seguidas al contexto
         return render(request, 'saborG/recetas.html', {
             'receta': receta_encontrada,
             'receta_id': i,
-            'receta_ids_seguidas': receta_ids_seguidas
+            'receta_ids_seguidas': receta_ids_seguidas,
+            'comentarios': comentarios,
         })
 
 
@@ -516,6 +521,7 @@ def toggle_follow_recipe(request, id_receta):
             'receta_id': id_receta,
             'nombre_receta': nomb,
             'url_imagen': ima,
+            #agregar fecha
         }
         recetas_seguidas.append(nueva_receta)
 
@@ -523,3 +529,32 @@ def toggle_follow_recipe(request, id_receta):
     request.session['recetas_seguidas'] = recetas_seguidas
 
     return redirect("recetas", i=id_receta)
+
+
+
+@login_required
+@require_POST
+def agregar_comentario(request):
+    try:
+        data = json.loads(request.body)
+        contenido = data.get("contenido")
+        receta_id = data.get("receta_id")
+
+        if not contenido or not receta_id:
+            return JsonResponse({"error": "Datos inválidos"}, status=400)
+
+        comentario = ComentarioReceta.objects.create(
+            contenido_comentario=contenido,
+            usuario=request.user,
+            receta=receta_id,
+            fecha_comentario=now(),
+        )
+
+        return JsonResponse({
+            "nombre": comentario.usuario.username,
+            "contenido": comentario.contenido_comentario,
+            "fecha": comentario.fecha_comentario.strftime("%Y-%m-%d %H:%M:%S"),
+        })
+
+    except Exception as e:
+        return JsonResponse({"error": str(e)}, status=500)
