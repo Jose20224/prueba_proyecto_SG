@@ -13,7 +13,8 @@
 <div class="container">
     <div class="form-section">
         <h2>Cambiar contraseña</h2>
-        <form class="formulario">
+        <form class="formulario" id="cambiar_contra" action="{% url 'recuperar_contra' %}" method="post">
+            {% csrf_token %}
             <div class="elementos">
 
                 <label for="email">Correo electrónico</label>
@@ -32,6 +33,9 @@
                <span> <a href="{% url 'login' %}">regresar</a> o <a href="{% url 'recuperar_cuenta' 'recuperar_contra'%}">recuperar cuenta</a> </span>
             </div>
         </form>
+
+        <span style="color: red; font-size: medium;">{{message}}
+           </span>
     </div>
 </div>
 
@@ -41,5 +45,5 @@
 
 <!--scrip que se usan en esta plantilla en especifico-->
 {% block script %}
-    
+    <script src="{% static 'saborG/JS/cambir_contra' %}"></script>
 {% endblock %}

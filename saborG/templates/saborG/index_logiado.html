@@ -11,6 +11,9 @@
 
 <div class="contener">
 
+   <span style="color: red; font-size: large;"> {{mensage}}</span>
+
+
     <div class="contenedor">
         <div class="titulo_buscador">
             <h3>Buscar recetas aleatorias</h3>
@@ -73,7 +76,7 @@
                     <!-- Tarjeta 1 -->
                   
                     {% for rece in randomR %}
-                    
+                    {% if forloop.counter > 0 and  4 > forloop.counter  %}
                     {% if forloop.counter == 3 %}
                     <div class="col-9 col-sm-6 col-md-4 mb-3">
                         {% else %}
@@ -84,10 +87,11 @@
                             <div class="card-body">
                                 <h5 class="card-title">{{rece.nombre}}</h5>
                                 <p class="card-text">{{rece.summary}}</p>
-                                <a href="#" class="bto">Go somewhere</a>
+                                <a href="{% url 'recetas' i=rece.id  %}" class="bto">Ver Receta</a>
                             </div>
                         </div>
                     </div>
+                    {% endif %} 
                     {% empty %}
                     <h4>No hay recetas disponibles</h4>
                     
@@ -162,8 +166,8 @@
                     <!-- Tarjeta 1 -->
                   
                     {% for rece in randomR %}
-                    
-                    {% if forloop.counter == 3 %}
+                    {% if forloop.counter > 3 and  7 > forloop.counter  %}
+                    {% if forloop.counter == 4   %}
                     <div class="col-9 col-sm-6 col-md-4 mb-3">
                         {% else %}
                         <div class="col-9 col-sm-6 col-md-4 mb-3  d-none d-sm-block">
@@ -173,10 +177,11 @@
                             <div class="card-body">
                                 <h5 class="card-title">{{rece.nombre}}</h5>
                                 <p class="card-text">{{rece.summary}}</p>
-                                <a href="#" class="bto">Go somewhere</a>
+                                <a href="{% url 'recetas' i=rece.id %}" class="bto">Ver Receta</a>
                             </div>
                         </div>
                     </div>
+                    {% endif %} 
                     {% empty %}
                     <h4>No hay recetas disponibles</h4>
                     
@@ -206,8 +211,8 @@
                     <!-- Tarjeta 1 -->
                   
                     {% for rece in randomR %}
-                    
-                    {% if forloop.counter == 3 %}
+                    {% if forloop.counter > 6 and  10 > forloop.counter  %}
+                    {% if forloop.counter == 7 %}
                     <div class="col-9 col-sm-6 col-md-4 mb-3">
                         {% else %}
                         <div class="col-9 col-sm-6 col-md-4 mb-3  d-none d-sm-block">
@@ -217,10 +222,11 @@
                             <div class="card-body">
                                 <h5 class="card-title">{{rece.nombre}}</h5>
                                 <p class="card-text">{{rece.summary}}</p>
-                                <a href="#" class="bto">Go somewhere</a>
+                                <a href="{% url 'recetas' i=rece.id %}" class="bto">Ver Receta</a>
                             </div>
                         </div>
                     </div>
+                    {% endif %} 
                     {% empty %}
                     <h4>No hay recetas disponibles</h4>
                     

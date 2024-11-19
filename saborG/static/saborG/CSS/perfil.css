@@ -58,14 +58,22 @@
     margin-bottom: 8px;
 }
 
-.edit-button {
-    background-color: #4CAF50;
+.edit-button, .edit-button2 {
+    
     color: white;
     border: none;
     padding: 8px 15px;
     border-radius: 5px;
     cursor: pointer;
-    font-size: 12px;
+    font-size: 16px;
+}
+
+.edit-button{
+    background-color: #4CAF50;
+}
+
+.edit-button2{
+    background-color: #a5ad4b;
 }
 
 .profile-links {
@@ -155,6 +163,7 @@
 
     .collapse .botonesss>.edit-button{
         margin: 10px;
+        font-size: 14px;
     }
 
     .collapse >.card{
@@ -172,3 +181,61 @@
     }
 
 }
+
+.image-upload-container {
+    max-width: 400px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  
+  .upload-area {
+    border: 2px dashed #ccc;
+    padding: 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: #f9f9f9;
+    transition: background-color 0.3s, border-color 0.3s;
+  }
+  
+  .upload-area:hover {
+    background-color: #e9ecef;
+    border-color: #007bff;
+  }
+  
+  #drop-area p {
+    margin: 0;
+    font-size: 16px;
+    color: #6c757d;
+  }
+  
+  #preview-container {
+    margin-top: 20px;
+    text-align: center;
+  }
+  
+  #preview {
+    max-width: 100%;
+    max-height: 200px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+  }
+  
+  #no-preview {
+    color: #6c757d;
+    font-size: 14px;
+  }
+  
+  #remove-image {
+    margin-top: 10px;
+    padding: 5px 10px;
+    background-color: #dc3545;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  #remove-image:hover {
+    background-color: #c82333;
+  }
+  

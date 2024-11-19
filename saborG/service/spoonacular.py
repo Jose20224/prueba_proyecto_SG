@@ -8,7 +8,7 @@ BASE_URL = "https://api.spoonacular.com/recipes/complexSearch"
 
 BASE_URL_Ramndo = "https://api.spoonacular.com/recipes/random"
 
-
+Base_url_ID ="https://api.spoonacular.com/recipes/informationBulk"
 
 def limpiar_html(texto):
     if texto == "No disponible":
@@ -59,7 +59,7 @@ def buscar_recetas(consulta, diet=None, intolerances=None):
 def obtener_recetas_random():
     params = {
         "apiKey": API_KEY,
-        "number": 3,  # Máximo de 5 recetas aleatorias
+        "number": 9,  # Máximo de 5 recetas aleatorias
         'diet':'vegetarian'
     }
     response = requests.get(BASE_URL_Ramndo, params=params)
@@ -85,4 +85,21 @@ def obtener_recetas_random():
 
 
 
+
+def obtener_receta_por_id(id_receta):
+    
+    params = {
+        "apiKey": API_KEY,
+        "ids":id_receta,
+    }
+
+    response = requests.get(Base_url_ID, params=params)
+    
+    if response.status_code == 200:
+        receta = response.json()
+        
+        return receta
+    else:
+        print(f"Error: {response.status_code} - {response.json().get('message', 'Ocurrió un error')}")
+        return None
 

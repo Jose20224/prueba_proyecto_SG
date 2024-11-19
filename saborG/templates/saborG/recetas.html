@@ -8,6 +8,168 @@
 
 {% block main %}
 
+<div class="container">
+    <!-- Título de la receta -->
+
+   
+    <div class="text-center mb-4">
+        <h1 class="display-4">{{receta.Informacion_General.nombre}}</h1>
+        <p class="text-muted">Area donde podras ver todo lo que necesitas para esta Receta</p>
+    </div>
+
+    <!-- Sección de información principal -->
+    <div class="row mb-5">
+        <div class="col-md-6">
+            <img src="{{receta.Informacion_General.imagen}}" alt="Ensalada César" class="img-fluid receta-img">
+        </div>
+        <div class="col-md-6">
+            <div class="highlight">
+                <h4>Información General</h4>
+
+                {% if receta.Informacion_General.tiempo_preparacion == None %}
+                <p><strong>Tiempo de preparación:</strong> No hay tiempo definido</p>
+                {% else %}
+                <p><strong>Tiempo de preparación:</strong> {{receta.Informacion_General.tiempo_preparacion}}</p>
+                {% endif %}
+
+                {% if receta.Informacion_General.tiempo_cocion == None %}
+                <p><strong>Tiempo de cocción:</strong> No hay tiempo definido</p>
+                {% else %}
+                <p><strong>Tiempo de cocción:</strong> {{receta.Informacion_General.tiempo_coccion}}</p>
+                {% endif %}
+
+                {% if receta.Informacion_General.dificultad == None %}
+                <p><strong>Dificultad:</strong> No hay dificultad definida</p>
+                {% else %}
+                <p><strong>Dificultad:</strong> {{receta.Informacion_General.dificultad}}</p>
+                {% endif %}
+
+                {% if receta.Informacion_General.porciones == None %}
+                <p><strong>Posiones</strong> no hay porcion definida</p>
+                {% else %}
+                <p><strong>Porciones:</strong> {{receta.Informacion_General.porciones}}</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            {% if user.is_authenticated %}
+                <form action="{% url 'toggle_follow_recipe' receta_id %}" method="post">
+                    {% csrf_token %}
+                    
+                    {% if receta_id in receta_ids_seguidas %}
+                        <input type="submit" value="Dejar de Seguir" class="btn btn-danger">
+                    {% else %}
+                        <input type="submit" value="Seguir" class="btn btn-primary">
+                        <input type="hidden" name="imagen" value="{{ receta.Informacion_General.imagen }}">
+                        <input type="hidden" name="nombre_receta" value="{{ receta.Informacion_General.nombre }}">
+                    {% endif %}
+                </form>
+            {% else %}
+                <p class="text-muted">Inicia sesión para seguir recetas.</p>
+            {% endif %}
+        </div>                      
+    </div>
+
+   
+    <!-- Ingredientes -->
+    <div class="mb-5">
+        <h3>Ingredientes</h3>
+        <ul class="list-group">
+            {% for valor in receta.Ingredientes %}
+            <li class="list-group-item">{{valor.cantidad}} {{valor.unidad}}  {{valor.nombre}}</li>
+
+            {% empty %}
+            <h4>No hay recetas disponibles</h4>
+            
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Dietas e Intolerancias -->
+    <div class="row mb-5">
+        <div class="col-md-6">
+            <h4>Dietas</h4>
+            <ul>
+                {% for die in receta.Dietas %}
+                <li>{{die}}</li>
+                {% empty %}
+                <li>No hay dietas disponibles</li>
+                {%endfor%}
+            </ul>
+        </div>
+        <div class="col-md-6">
+            <h4>Intolerancias</h4>
+            <ul>
+               
+                <li>Lactosa</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Información Nutricional -->
+    <div class="mb-5">
+        <h3>Información Nutricional</h3>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Componente</th>
+                    <th>Cantidad</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Calorías</td>
+                    <td>300 kcal</td>
+                </tr>
+                <tr>
+                    <td>Proteínas</td>
+                    <td>25g</td>
+                </tr>
+                <tr>
+                    <td>Carbohidratos</td>
+                    <td>10g</td>
+                </tr>
+                <tr>
+                    <td>Grasas</td>
+                    <td>15g</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Equipos necesarios -->
+    <div class="mb-5">
+        <h3>Equipos Necesarios</h3>
+        <ul>
+            {%for i in receta.Equipos_Necesarios%}
+            {% if i == '' %}
+            <li>No hay una lista de equipos a usar</li>
+            {%else%}
+                <li>{{i}}</li>
+                {% endif %}
+            {% empty %}
+            <li>Nose dispone de una lista de equipos a usar</li>
+            {%endfor%}
+        </ul>
+    </div>
+
+    <!-- Instrucciones -->
+    <div>
+        <h3>Instrucciones</h3>
+        <ol>
+            {%for i in receta.Instrucciones%}
+                <li>{{i}}</li>
+            {% empty %}
+            <li>Nose dispone de una lista de equipos a usar</li>
+            {%endfor%}
+        </ol>
+    </div>
+</div>
+
+
+
+
 
 
 {% endblock %}

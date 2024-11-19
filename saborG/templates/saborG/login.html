@@ -28,9 +28,8 @@
             <span> <a href="{% url 'recuperar_contra' %}">olvide la contraseña</a>  o  <a href="{% url 'recuperar_cuenta' 'login' %}">recuperar cuenta</a></span>
         </div>
         
-        <div class="alert alert-danger" role="alert">
-            {{message}}
-          </div>
+          <span style="color: red; font-size: medium;">{{message}}
+            {{mensaje_contra}}</span>
     </div>
 </div>
 

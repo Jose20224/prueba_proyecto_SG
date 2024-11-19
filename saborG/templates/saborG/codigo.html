@@ -1,0 +1,45 @@
+{% extends "saborG/layout.html" %}
+{% load static %}
+
+{% block lick %}
+     <link rel="stylesheet" href="{% static 'saborG/CSS/recuperar_contra.css' %}">
+     
+{% endblock %}
+
+
+<!-- contenido del index -->
+{% block main %}
+
+<div class="container">
+    <div class="form-section">
+        <h2>codigo de confirmacion</h2>
+        <form class="formulario" action="{% url 'codigo'  %}" method="post">
+            {% csrf_token %}
+            <div class="elementos">
+
+                <label for="text">codigo</label>
+                <input type="text" id="text" name="codigo" placeholder="Codigo" required>
+                <input type="hidden" name="correo" value="{{ correo }}">
+                <input type="hidden" name="pass" value="{{ pawor }}">
+            </div>
+            
+            <div class="links">
+                <button type="submit">enviar codigo</button>
+            </div>
+        </form>
+        
+        <div class="alert alert-danger" role="alert">
+            {{message}}
+          </div>
+    </div>
+</div>
+
+
+
+{% endblock %}
+
+
+<!--scrip que se usan en esta plantilla en especifico-->
+{% block script %}
+    
+{% endblock %}

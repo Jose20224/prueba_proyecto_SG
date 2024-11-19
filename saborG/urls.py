@@ -1,5 +1,7 @@
 from . import views
 from django.urls import path
+from django.conf.urls.static import static
+from django.conf import settings
 
 urlpatterns =[
     path('',views.index , name='index'),
@@ -14,5 +16,7 @@ urlpatterns =[
     path('recuperar_cuenta/<str:val>',views.recuperar_cuenta,name='recuperar_cuenta'),
     path('Buscar_recetas',views.Buscar_recetas,name='Buscar_recetas'),
     path('perfil',views.perfil,name='perfil'),
-
-]
+    path('codigo',views.codigo,name='codigo'),
+    path("toggle_follow_recipe/<int:id_receta>", views.toggle_follow_recipe, name="toggle_follow_recipe"),
+   
+]+ static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

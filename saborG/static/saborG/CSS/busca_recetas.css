@@ -1,23 +1,45 @@
-.margine{
-    margin: 50px;
-    
+body {
+    background-color: #f9f9f9;
+    font-family: Arial, sans-serif;
 }
 
-/* Estilo para espaciado entre tarjetas */
-.card-custom {
-    width: 100%;
-    max-width: 28rem;
-    height: 32rem;
+.container {
+    margin-top: 30px;
 }
 
-/* Ajusta el espaciado entre tarjetas */
-.row.justify-content-center .col-12 .card-custom {
-    margin: 0.5rem; /* Ajusta el margen como prefieras */
+.receta-img {
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
 }
 
-/* Responsive: Ajusta el espaciado según el tamaño de pantalla */
-@media (max-width: 576px) {
-    .card-custom {
-        margin: 10px auto;
-    }
+.card {
+    border: none;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+
+.list-group-item {
+    font-size: 16px;
+}
+
+.highlight {
+    background-color: #e8f5e9;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+h3 {
+    margin-top: 30px;
+    color: #2c3e50;
+}
+
+.añadi{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20%;
+    height: 50px;
+
 }
