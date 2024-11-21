@@ -14,19 +14,20 @@
    <span style="color: red; font-size: large;"> {{mensage}}</span>
 
 
-    <div class="contenedor">
+    <div class="contenedor" id="aleatori">
         <div class="titulo_buscador">
             <h3>Buscar recetas aleatorias</h3>
         </div>
-        <form class="formulario" action="" method="get">
+        <form class="formulario" action="{% url 'Buscar_recetas_login' %}" method="get">
 
             <div class="filter">
                 <p class="d-inline-flex">
                     <input class="buscar" type="submit" value="Buscar">
-                    <button class="btn btn-secondary" type="button" data-bs-toggle="collapse"
+                    <button id="filter23" class="btn btn-secondary" type="button" data-bs-toggle="collapse"
                         data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
                         filtrar por comida:
                     </button>
+                    <input type="hidden" name="fil_hide" value="comida">
                 </p>
                 <div class="collapse" id="collapseExample">
                     <div class="card card-body">
@@ -34,7 +35,7 @@
                             {% for fil in tipo_comida %}
                             <!-- Opciones de filtro -->
                             <div class="col-6 col-sm-4">
-                                <input type="checkbox" name="categoria" id="valor{{forloop.counter}}" value="{{fil.tipo_comida}}" checked>
+                                <input type="checkbox" name="categoria" id="valor{{forloop.counter}}" value="{{fil.tipo_comida}}">
                                 <label for="valor{{forloop.counter}}">{{fil.tipo_comida}}</label>
                                 <!--============================================================-->
                                 <i class="fa-duotone fa-solid fa-circle-question" data-bs-toggle="modal"
@@ -104,19 +105,20 @@
 </div>
 <!--===============================================-->
 <!--===============================================-->
-    <div class="contenedor">
+    <div class="contenedor" id="tip_dieta">
         <div class="titulo_buscador">
             <h3>Buscar recetas por dietas</h3>
         </div>
-        <form class="formulario" action="" method="get">
+        <form class="formulario" action="{% url 'Buscar_recetas_login' %}" method="get">
 
             <div class="filter">
                 <p class="d-inline-flex">
                     <input class="buscar" type="submit" value="Buscar">
-                    <button class="btn btn-secondary" type="button" data-bs-toggle="collapse"
+                    <button id="buton_dieta" class="btn btn-secondary" type="button" data-bs-toggle="collapse"
                         data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
                         filtrar por:
                     </button>
+                    <input type="hidden" name="fil_hide" value="dieta">
                 </p>
                 <div class="collapse" id="collapseExample">
                     <div class="card card-body">
@@ -124,7 +126,7 @@
                             {% for fil in dieta %}
                             <!-- Opciones de filtro -->
                             <div class="col-6 col-sm-4">
-                                <input type="checkbox" name="categoria" id="valor{{forloop.counter}}" value="{{fil.tipo_dieta}}" checked>
+                                <input type="checkbox" name="categoria" id="valor{{forloop.counter}}" value="{{fil.tipo_dieta}}" >
                                 <label for="valor{{forloop.counter}}">{{fil.tipo_dieta}}</label>
                                 <!--============================================================-->
                                 <i class="fa-duotone fa-solid fa-circle-question" data-bs-toggle="modal"
@@ -193,15 +195,16 @@
 </div>
 <!--===============================================-->
 <!--===============================================-->
-<div class="contenedor">
+<div class="contenedor" id="personal_buscar">
     <div class="titulo_buscador">
             <h3>Buscar recetas personalizadas</h3>
         </div>
-        <form class="formulario" action="" method="get">
+        <form class="formulario" action="{% url 'Buscar_recetas_login' %}" method="get">
 
             <div class="filter">
-                <p class="d-inline-flex">
+                <p id="personal_bus" class="d-inline-flex">
                     <input class="buscar" type="submit" value="Buscar">
+                    <input type="hidden" name="fil_hide" value="personal">
                 </div>
                 
             </form>

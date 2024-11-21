@@ -12,7 +12,8 @@
 <div class="container">
      <div class="form-section">
          <h2>Recuperar Cuenta</h2>
-         <form class="formulario" action="{% url 'codigo' %}" method="post">
+         <form class="formulario" action="{% url 'enviar_nombre' %}" method="post">
+            {% csrf_token %}
              <div class="elementos">
  
                  <label for="email">Correo electrónico</label>

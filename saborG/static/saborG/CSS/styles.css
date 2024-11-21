@@ -85,7 +85,7 @@ main{
     cursor: context-menu;
 }
 
-@media (max-width: 876px) {
+@media (max-width: 976px) {
 
     .titulo {
         font-size: 24px; /* Tamaño reducido en pantallas pequeñas */

@@ -128,3 +128,37 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
   
+
+  document.getElementById('receta123').addEventListener('change', function() {
+    const selectedOption = this.options[this.selectedIndex];
+    document.getElementById('nombre_receta').value = selectedOption.dataset.nombre || '';
+    document.getElementById('imagen_receta').value = selectedOption.dataset.imagen || '';
+});
+
+
+  //comienzo del codigo por tur
+
+  const driver = window.driver.js.driver;
+
+  const edit_perfil = document.getElementById('tur_edit')
+
+
+const driverObj = driver({
+    showProgress: true,
+    steps: [
+      { element: '#per123', popover: { title: 'Cambia nombre o contraseña', description: 'Aqui le permitira cambiar su nombre de usuario o contraseña si quiere', side: "right", align: 'start' }},
+      { element: '#edi_die ', popover: { title: 'Filtrar por tipo de Dietas', description: 'podra elegir 5 dietas que le permitira ayudar a la busqueda de nuevas recetas', side: "bottom", align: 'start' }},
+      { element: '#edi_intole', popover: { title: 'Filtrar intolerancia', description: 'Podra elegir 5 intolerancias para permitir buscar recetas que no contenga ingredientes dañino para su salud', side: "bottom", align: 'start' }},
+      { element: '#foto_per', popover: { title: 'Foto de perfil', description: 'Podra cambiarse su foto de perfil', side: "left", align: 'start' }},
+      { popover: { title: 'Gracias por hacer el recorrido', description: 'Este es el fin del recorrido, a disfrutar de la nueva comida que podras hacer' } }
+    ]
+  });
+  
+  const dud = document.getElementById('duda')
+
+  dud.addEventListener('click',()=> {
+    console.log('holas')
+    driverObj.drive();
+    
+
+  })

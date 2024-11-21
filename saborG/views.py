@@ -3,12 +3,13 @@ from django.urls import reverse
 from django.http import HttpResponse, HttpResponseRedirect
 from .service import spoonacular
 from django.contrib.auth import authenticate,logout,login as auth_login
-from .models import User,complemento_usuarios,Dieta,TipComida,UserIntolerancia,Userdieta,Intolerancia,ComentarioReceta
+from .models import User,complemento_usuarios,Dieta,TipComida,UserIntolerancia,Userdieta,Intolerancia,ComentarioReceta,CalendarioReceta,RecetaSeguida
 from django.shortcuts import get_object_or_404
 from django.core.mail import send_mail
 from django.conf import settings
 from django.db import IntegrityError
 
+from django.core.files.storage import default_storage
 
 import datetime
 from django.contrib.auth.hashers import make_password
@@ -17,7 +18,7 @@ import random
 # Create your views here.
 
 from django.contrib import messages
-
+import os
 import json
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
@@ -198,8 +199,7 @@ def confirmar_codigo(request):
 
 
 
-from django.core.files.storage import default_storage
-import os
+
 
 def perfil(request):
     if request.method == 'POST':
@@ -210,39 +210,46 @@ def perfil(request):
         nuevo_nombre = request.POST.get("nuevo_nombre", "").strip()
         nueva_contraseña = request.POST.get("nueva_contrasena", "").strip()
 
-        if nuevo_nombre:
-            usuario.username = nuevo_nombre
+        mensaje_nombre_existente = None
+
+        if nuevo_nombre and nuevo_nombre != usuario.username:
+            if User.objects.filter(username=nuevo_nombre).exists():
+                mensaje_nombre_existente = "El nombre de usuario ya existe. Por favor, elija otro."
+            else:
+                usuario.username = nuevo_nombre
+
         if nueva_contraseña:
             usuario.set_password(nueva_contraseña)
-        
-        usuario.save()  # Guardar cambios en el usuario
+
+        usuario.save()
 
         # Procesar imagen de perfil
-        imagen = request.FILES.get('imagen')  # Recuperar la imagen subida
+        imagen = request.FILES.get('imagen')
         if imagen:
-            # Eliminar imagen anterior si existe
-            if complemento.imagen_perfil:
-                if default_storage.exists(complemento.imagen_perfil.path):
-                    os.remove(complemento.imagen_perfil.path)
-
-            # Guardar la nueva imagen
+            if complemento.imagen_perfil and default_storage.exists(complemento.imagen_perfil.path):
+                os.remove(complemento.imagen_perfil.path)
             complemento.imagen_perfil = imagen
 
-        complemento.save()  # Guardar cambios en complemento_usuarios
+        complemento.save()
 
         # Procesar las dietas seleccionadas
         nuevas_dietas = request.POST.getlist('dietas')
-        Userdieta.objects.filter(usuario=usuario).delete()  # Limpiar dietas anteriores
+        Userdieta.objects.filter(usuario=usuario).delete()
         for dieta_id in nuevas_dietas:
             Userdieta.objects.create(usuario=usuario, dieta_id=dieta_id)
 
         # Procesar las intolerancias seleccionadas
         nuevas_intolerancias = request.POST.getlist('intolerancias')
-        UserIntolerancia.objects.filter(usuario=usuario).delete()  # Limpiar intolerancias anteriores
+        UserIntolerancia.objects.filter(usuario=usuario).delete()
         for intolerancia_id in nuevas_intolerancias:
             UserIntolerancia.objects.create(usuario=usuario, intolerancia_id=intolerancia_id)
 
-        messages.success(request, "Perfil actualizado con éxito.")
+        # Enviar mensajes según el resultado
+        if mensaje_nombre_existente:
+            messages.error(request, mensaje_nombre_existente)
+        else:
+            messages.success(request, "Perfil actualizado con éxito.")
+
         return redirect('perfil')
 
     else:
@@ -252,8 +259,16 @@ def perfil(request):
         intolerancia_id = UserIntolerancia.objects.filter(usuario=usuario).values_list('intolerancia_id', flat=True)
         dietas = Dieta.objects.all()
         intolerancias = Intolerancia.objects.all()
-        
-        recetas_seguidas = request.session.get('recetas_seguidas', [])
+
+        # Recuperar recetas seguidas desde el modelo
+        recetas_seguidas = RecetaSeguida.objects.filter(usuario=usuario)
+
+       
+
+        # Obtener el plan de comidas del usuario actual
+        plan_actual = CalendarioReceta.objects.filter(usuario=request.user).order_by('fecha_programada', 'hora_programada')
+
+
 
         return render(
             request,
@@ -266,42 +281,51 @@ def perfil(request):
                 'intolerancia_id': list(intolerancia_id),
                 'intolerancias': intolerancias,
                 'recetas_seguidas': recetas_seguidas,
+                'plan_actual': plan_actual,
             }
         )
 
 
 
 
-def recuperar_cuenta(request,val):
+def recuperar_cuenta(request, val):
+    
+        return render(request, 'saborG/recuperar_cuenta.html', {'val': val})
 
-    if request.method == 'POST':
-        ema = request.POST.get('email')
+@require_POST
+def enviar_nombre(request):
+    ema = request.POST.get('email')
 
-        usuario = User.objects.filter(email = ema)
-        if usuario != None:
-            subject = 'Código de Verificación'
-                # Mensaje en texto plano (opcional como fallback para clientes que no aceptan HTML)
-            message = f'A solicitado su nombre de usuario'
-            
-                    # Dirección de origen del correo
-            email_from = settings.EMAIL_HOST_USER
-                    
-                    # Renderizar el contenido HTML
-            html_content = render_to_string('saborG/correos/correo_recuperacion.html', {'user': usuario})
-                    
-                    # Lista de destinatarios
-            recipient_list = [ema]
-                    
-                    # Enviar el correo con contenido HTML
-            send_mail(
-                        subject,
-                        message,  # Mensaje en texto plano
-                        email_from,
-                        recipient_list,
-                        html_message=html_content  # Contenido HTML
-                    )
+        # Verificar si el usuario existe
+    usuario = User.objects.filter(email=ema) # Obtiene el primer usuario con ese correo
+    if usuario:
+        subject = 'Código de Verificación'
+        message = f'Solicitaste tu nombre de usuario.'
+        email_from = settings.EMAIL_HOST_USER
 
-    return render(request,'saborG/codigo.html',{'val':val})
+            # Renderizar el contenido HTML
+        html_content = render_to_string(
+                'saborG/correos/recuperar.html', 
+                {'user': usuario}  # Pasar el nombre de usuario
+            )
+
+        recipient_list = [ema]
+
+            # Enviar el correo
+        send_mail(
+                subject,
+                message,
+                email_from,
+                recipient_list,
+                html_message=html_content
+            )
+
+        return HttpResponseRedirect(reverse("login"))  # Redirigir a la página de inicio de sesión
+    else:
+        return render(request, 'saborG/recuperar_cuenta.html', {
+                
+                'error': 'No se encontró un usuario con ese correo.'  # Mensaje de error
+            }) 
 
 
 
@@ -391,37 +415,99 @@ def Buscar_recetas(request):
     return render(request,'saborG/Buscar_recetas.html',{'valor':valor})
 
 
+def obtener_filtros_usuario(usuario):
+    """
+    Obtiene las dietas e intolerancias asociadas al usuario.
+    Devuelve dos listas: una con las dietas y otra con las intolerancias.
+    """
+    # Obtener dietas del usuario
+    dietas_usuario = Userdieta.objects.filter(usuario=usuario)
+    dietas = [dieta.dieta.tipo_dieta for dieta in dietas_usuario]
 
+    # Obtener intolerancias del usuario
+    intolerancias_usuario = UserIntolerancia.objects.filter(usuario=usuario)
+    intolerancias = [intolerancia.intolerancia.tipo_intolerancia for intolerancia in intolerancias_usuario]
+
+    return dietas, intolerancias
+
+
+
+@login_required
+def Buscar_recetas_login(request):
+
+    comad = request.GET.get('fil_hide')
+
+    if comad == 'comida':
+    
+        filtros = request.GET.getlist('categoria')  # Obtiene las categorías seleccionadas
+        if filtros:
+            recetas = spoonacular.obtener_recetas_filtradas_comida(filtros)  # Llama a la función para filtrar recetas
+        else:
+            recetas = spoonacular.obtener_recetas_random()  # Si no hay filtros, retorna una lista vacía o un mensaje predeterminado
+
+        return render(request, 'saborG/Buscar_recetas.html', {"valor": recetas})
+    
+    elif comad == 'dieta':
+        dietas_seleccionadas = request.GET.getlist('categoria')
+        if dietas_seleccionadas:
+        
+            recetas = spoonacular.obtener_recetas_filtradas_por_dieta(dietas_seleccionadas)
+        else:
+            recetas = spoonacular.obtener_recetas_random()
+
+        return render(request, 'saborG/Buscar_recetas.html', {"valor": recetas})
+    else:
+
+
+        # Obtener el usuario actual
+        usuario = request.user
+
+        # Obtener las dietas e intolerancias del usuario
+        dietas, intolerancias = obtener_filtros_usuario(usuario)
+
+        # Si hay filtros (dietas o intolerancias), hacer la búsqueda filtrada
+        if dietas or intolerancias:
+            recetas = spoonacular.obtener_recetas_filtradas_por_usuario(dietas, intolerancias)
+        else:
+            # Si no hay filtros, hacer una búsqueda aleatoria
+            recetas = spoonacular.obtener_recetas_filtradas_por_usuario([], [])
+
+    # Renderizar la plantilla con las recetas obtenidas
+
+        return render(request, 'saborG/Buscar_recetas.html', {"valor": recetas})
+    
+
+@login_required
 def mi_lista(request):
-    # Recuperar las recetas seguidas desde la sesión
-    recetas_seguidas = request.session.get('recetas_seguidas', [])
+    # Recuperar las recetas seguidas del usuario autenticado desde el modelo RecetaSeguida
+    recetas_seguidas = RecetaSeguida.objects.filter(usuario=request.user)
 
     # Pasar las recetas seguidas a la plantilla
     return render(request, 'saborG/mi_lista.html', {'recetas_seguidas': recetas_seguidas})
 
 
 
+@login_required
 def recetas(request, i):
+    # Componer datos de la receta (esto debería devolver información sobre la receta basada en `i`)
     receta_encontrada = componer_datos(i)
 
     if receta_encontrada is None:
         return redirect('index_logiado', {'mensaje': 'Receta no encontrada'})
-    else:
-        # Obtener las recetas seguidas desde la sesión del usuario
-        recetas_seguidas = request.session.get('recetas_seguidas', [])
-        
-        # Crear una lista de receta_ids seguidas
-        receta_ids_seguidas = [receta['receta_id'] for receta in recetas_seguidas]
-        
-        comentarios = ComentarioReceta.objects.filter(receta=i).order_by('-fecha_comentario')
 
-        # Pasar la receta encontrada y la lista de receta_ids_seguidas al contexto
-        return render(request, 'saborG/recetas.html', {
-            'receta': receta_encontrada,
-            'receta_id': i,
-            'receta_ids_seguidas': receta_ids_seguidas,
-            'comentarios': comentarios,
-        })
+    # Verificar si el usuario ya sigue esta receta en la base de datos
+    receta_seguida = RecetaSeguida.objects.filter(usuario=request.user, receta_id=i).first()
+
+    # Comentarios relacionados con la receta
+    comentarios = ComentarioReceta.objects.filter(receta=i).order_by('-fecha_comentario')
+   
+    # Contexto para la plantilla
+    return render(request, 'saborG/recetas.html', {
+        'receta': receta_encontrada,
+        'receta_id': i,
+        'receta_seguida': receta_seguida,  # Se usará para determinar la acción en el formulario
+        'comentarios': comentarios,
+    })
 
 
 
@@ -498,7 +584,7 @@ def componer_datos(id):
 
 def toggle_follow_recipe(request, id_receta):
     """
-    Permite a un usuario seguir o dejar de seguir una receta y la guarda en la sesión del usuario.
+    Permite a un usuario seguir o dejar de seguir una receta y la guarda en la base de datos.
     """
     if not request.user.is_authenticated:
         return redirect("login")  # Redirigir a la página de inicio de sesión si el usuario no está autenticado
@@ -506,28 +592,23 @@ def toggle_follow_recipe(request, id_receta):
     ima = request.POST.get('imagen')
     nomb = request.POST.get('nombre_receta')
 
-    # Obtener las recetas seguidas desde la sesión
-    recetas_seguidas = request.session.get('recetas_seguidas', [])
+    # Verificar si el usuario ya sigue esta receta
+    receta_seguida = RecetaSeguida.objects.filter(usuario=request.user, receta_id=id_receta).first()
 
-    # Buscar si la receta ya está en la lista de seguidas
-    receta_existente = next((receta for receta in recetas_seguidas if receta['receta_id'] == id_receta), None)
-
-    if receta_existente:
-        # Si la receta ya está seguida, eliminarla (dejar de seguir)
-        recetas_seguidas = [receta for receta in recetas_seguidas if receta['receta_id'] != id_receta]
+    if receta_seguida:
+        # Si ya la sigue, eliminar la relación (dejar de seguir)
+        receta_seguida.delete()
     else:
-        # Si no está seguida, agregarla a la lista
-        nueva_receta = {
-            'receta_id': id_receta,
-            'nombre_receta': nomb,
-            'url_imagen': ima,
-            #agregar fecha
-        }
-        recetas_seguidas.append(nueva_receta)
+        # Crear una nueva entrada en la base de datos para seguir la receta
+        nueva_receta = RecetaSeguida(
+            usuario=request.user,
+            receta_id=id_receta,
+            nombre_receta=nomb,
+            url_imagen=ima,
+        )
+        nueva_receta.save()
 
-    # Guardar la lista actualizada en la sesión
-    request.session['recetas_seguidas'] = recetas_seguidas
-
+    # Redirigir a la página de recetas (modifica "recetas" según tu URL)
     return redirect("recetas", i=id_receta)
 
 
@@ -558,3 +639,51 @@ def agregar_comentario(request):
 
     except Exception as e:
         return JsonResponse({"error": str(e)}, status=500)
+
+
+
+@login_required
+def verificar_primer_ves(request):
+    try:
+        # Obtiene el registro del complemento del usuario actual
+        complemento = complemento_usuarios.objects.get(usuario=request.user)
+        varible_primeraves = complemento.primer_ves
+        complemento.primer_ves = True
+        complemento.save()
+        return JsonResponse({"primer_ves": varible_primeraves})
+    except complemento_usuarios.DoesNotExist:
+        return JsonResponse({"error": "Usuario no tiene datos de complemento"}, status=404)
+
+
+
+
+
+@login_required
+def crear_plan_comida(request):
+    if request.method == 'POST':
+        usuario = request.user
+        receta_id = request.POST.get('receta_id')
+        nombre_receta = request.POST.get('nombre_receta')
+        imagen_receta = request.POST.get('imagen_receta')
+        fecha_programada = request.POST.get('fecha_programada')
+        hora_programada = request.POST.get('hora_programada') or None
+
+        # Guardar en el modelo CalendarioReceta
+        CalendarioReceta.objects.create(
+            usuario=usuario,
+            receta_id=receta_id,
+            nombre_receta=nombre_receta,
+            imagen_receta=imagen_receta,
+            fecha_programada=fecha_programada,
+            hora_programada=hora_programada,
+        )
+        return redirect('perfil')
+    
+@login_required
+def eliminar_plan_comida(request, id):
+    try:
+        plan = CalendarioReceta.objects.get(id=id, usuario=request.user)
+        plan.delete()
+    except CalendarioReceta.DoesNotExist:
+        pass
+    return redirect('perfil')

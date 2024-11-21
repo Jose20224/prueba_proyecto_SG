@@ -84,3 +84,25 @@ class ComentarioReceta(models.Model):
         return f"Comentario de {self.usuario.username} en la receta ID {self.receta}"
 
 
+class CalendarioReceta(models.Model):
+    usuario = models.ForeignKey(User, on_delete=models.CASCADE)
+    receta_id = models.IntegerField()  # ID de la receta que sigue
+    nombre_receta = models.CharField(max_length=255)
+    imagen_receta = models.URLField()
+    fecha_programada = models.DateField()  # Fecha en el calendario
+    hora_programada = models.TimeField(null=True, blank=True)  # Hora opcional
+
+    def __str__(self):
+        return f"{self.nombre_receta} - {self.fecha_programada} ({self.usuario.username})"
+
+
+
+class RecetaSeguida(models.Model):
+    usuario = models.ForeignKey(User, on_delete=models.CASCADE, related_name="recetas_seguidas")
+    receta_id = models.IntegerField() 
+    nombre_receta = models.CharField(max_length=255)
+    url_imagen = models.URLField(blank=True, null=True)
+    fecha_seguida = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.usuario.username} sigue {self.nombre_receta}"

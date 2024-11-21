@@ -51,20 +51,20 @@
                 {% endif %}
             </div>
         </div>
-
+        
         <div class="col-md-6">
             {% if user.is_authenticated %}
-                <form action="{% url 'toggle_follow_recipe' receta_id %}" method="post">
-                    {% csrf_token %}
-                    
-                    {% if receta_id in receta_ids_seguidas %}
-                        <input type="submit" value="Dejar de Seguir" class="btn btn-danger">
-                    {% else %}
-                        <input type="submit" value="Seguir" class="btn btn-primary">
-                        <input type="hidden" name="imagen" value="{{ receta.Informacion_General.imagen }}">
-                        <input type="hidden" name="nombre_receta" value="{{ receta.Informacion_General.nombre }}">
-                    {% endif %}
-                </form>
+            <form action="{% url 'toggle_follow_recipe' receta_id %}" method="post">
+                {% csrf_token %}
+                {% if receta_id == receta_seguida.receta_id %}
+                    <input type="submit" value="Dejar de Seguir" class="btn btn-danger">
+                {% else %}
+                    <input type="submit" value="Seguir" class="btn btn-primary">
+                    <input type="hidden" name="imagen" value="{{ receta.Informacion_General.imagen }}">
+                    <input type="hidden" name="nombre_receta" value="{{ receta.Informacion_General.nombre }}">
+                {% endif %}
+            </form>
+            
             {% else %}
                 <p class="text-muted">Inicia sesión para seguir recetas.</p>
             {% endif %}

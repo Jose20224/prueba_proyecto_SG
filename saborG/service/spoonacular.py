@@ -59,11 +59,11 @@ def buscar_recetas(consulta, diet=None, intolerances=None):
 def obtener_recetas_random():
     params = {
         "apiKey": API_KEY,
-        "number": 9,  # Máximo de 5 recetas aleatorias
-        'diet':'vegetarian'
+        "number": 9,  # Número máximo de recetas aleatorias
+        'diet': 'vegetarian'
     }
     response = requests.get(BASE_URL_Ramndo, params=params)
-   
+
     if response.status_code == 200:
         recetas = response.json().get("recipes", [])
        
@@ -72,9 +72,8 @@ def obtener_recetas_random():
             {
                 "id": receta["id"],
                 "nombre": receta["title"],
-                "imagen": receta["image"],
-                "summary":limpiar_html(receta.get("summary", "No disponible")),
-                
+                "imagen": receta.get("image", "{% static 'saborG/ICON/3.png' %}"),  # Imagen predeterminada si no hay imagen
+                "summary": limpiar_html(receta.get("summary", "No disponible")),
             }
             for receta in recetas
         ]
@@ -82,6 +81,7 @@ def obtener_recetas_random():
         return recetas_procesadas
     else:
         return {"error": "No se pudieron obtener las recetas"}
+
 
 
 
@@ -103,3 +103,100 @@ def obtener_receta_por_id(id_receta):
         print(f"Error: {response.status_code} - {response.json().get('message', 'Ocurrió un error')}")
         return None
 
+
+def obtener_recetas_filtradas_comida(categorias):
+    """
+    Consulta la API para obtener recetas filtradas por categorías.
+    """
+    params = {
+        "apiKey": API_KEY,
+        "number": 9,  # Número máximo de recetas
+        "type": ",".join(categorias),  # Convierte las categorías en una lista separada por comas
+    }
+    response = requests.get(BASE_URL_Ramndo, params=params)
+
+    if response.status_code == 200:
+        recetas = response.json().get("recipes", [])
+       
+        # Procesa y devuelve solo los datos deseados: id, nombre, imagen, descripción
+        recetas_procesadas = [
+            {
+                "id": receta["id"],
+                "nombre": receta["title"],
+                "imagen": receta.get("image", "{% static 'saborG/ICON/3.png' %}"),  # Imagen predeterminada
+                "summary": limpiar_html(receta.get("summary", "No disponible")),
+            }
+            for receta in recetas
+        ]
+        return recetas_procesadas
+    else:
+        return {"error": "No se pudieron obtener las recetas"}
+
+
+def obtener_recetas_filtradas_por_dieta(dietas):
+    """
+    Consulta la API para obtener recetas filtradas por dietas.
+    """
+    params = {
+        "apiKey": API_KEY,
+        "number": 9,  # Número máximo de recetas
+        "diet": ",".join(dietas),  # Convierte las dietas en una lista separada por comas
+    }
+    response = requests.get(BASE_URL_Ramndo, params=params)
+
+    if response.status_code == 200:
+        recetas = response.json().get("recipes", [])
+       
+        # Procesa y devuelve solo los datos deseados: id, nombre, imagen, descripción
+        recetas_procesadas = [
+            {
+                "id": receta["id"],
+                "nombre": receta["title"],
+                "imagen": receta.get("image", "{% static 'saborG/ICON/3.png' %}"),  # Imagen predeterminada
+                "summary": limpiar_html(receta.get("summary", "No disponible")),
+            }
+            for receta in recetas
+        ]
+        return recetas_procesadas
+    else:
+        return {"error": "No se pudieron obtener las recetas"}
+
+
+
+def obtener_recetas_filtradas_por_usuario(dietas, intolerancias):
+    """
+    Consulta la API para obtener recetas filtradas por dietas e intolerancias.
+    Si no se proporcionan filtros, devuelve recetas aleatorias.
+    """
+    params = {
+        "apiKey": API_KEY,
+        "number": 9,  # Número máximo de recetas
+    }
+
+    # Añadir filtros de dietas
+    if dietas:
+        params["diet"] = ",".join(dietas)
+
+    # Añadir filtros de intolerancias
+    if intolerancias:
+        params["intolerances"] = ",".join(intolerancias)
+
+    # Realizar la petición
+    response = requests.get(BASE_URL, params=params)
+
+    if response.status_code == 200:
+        recetas = response.json().get("results", [])
+
+        # Procesar y devolver solo los datos deseados: id, nombre, imagen, descripción
+        recetas_procesadas = [
+            {
+                "id": receta["id"],
+                "nombre": receta["title"],
+                "imagen": receta.get("image", "{% static 'saborG/ICON/3.png' %}"),  # Imagen predeterminada
+                "summary": limpiar_html(receta.get("summary", "No disponible")),
+            }
+            for receta in recetas
+        ]
+        return recetas_procesadas
+    else:
+        return {"error": "No se pudieron obtener las recetas"}
