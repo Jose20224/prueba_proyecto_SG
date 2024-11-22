@@ -344,6 +344,12 @@ def recuperar_contra(request):
         correo = request.POST.get('email')
         paswor = request.POST.get('confirm-password')
         
+        if not User.objects.filter(email=correo).exists():
+            # Si el correo no existe, redirigir a la página de recuperación con un mensaje de error
+            return render(request, 'saborG/recuperar_contra.html', {
+                'error': 'El correo electrónico no está registrado. Por favor, verifica la dirección e inténtalo de nuevo.'
+            })
+
 
         caracteres = string.ascii_letters + string.digits
         codigo = "".join(random.choice(caracteres) for i in range(8))
