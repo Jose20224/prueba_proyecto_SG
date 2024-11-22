@@ -128,4 +128,18 @@ border-radius: 20px;
         font-size: 0.55rem;
         width: 85%;
     }
+
+    .image_index{
+
+        width: 80%;
+        height: 25%;
+        
+    }
+    
+    .image_index2{
+    
+    width: 85%;
+    height: 25%;
+    
+    }
 }
