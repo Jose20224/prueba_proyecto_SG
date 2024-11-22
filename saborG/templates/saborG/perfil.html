@@ -5,67 +5,65 @@
 <link rel="stylesheet" href="{% static 'saborG/CSS/perfil.css' %}">
 {% endblock %}
 
-
 {% block main %}
-
 
 <div class="profile-container">
     <div class="profile-header">
         {% if complemento.imagen_perfil %}
-    <img src="{{ complemento.imagen_perfil.url }}" alt="Foto de perfil" class="profile-img">
+    <img src="{{ complemento.imagen_perfil.url }}" alt="Profile Picture" class="profile-img">
     {% else %}
     
-    <img src="{% static 'saborG/ICON/1.png' %}" alt="Foto de perfil" class="profile-img">
+    <img src="{% static 'saborG/ICON/1.png' %}" alt="Profile Picture" class="profile-img">
     {% endif %}
         <div class="profile-info">
-            <h1>Nombre del Usuario</h1>
+            <h1>User Name</h1>
             
-            <p class="username">{{usuariodato.username}}</p>
+            <p class="username">{{ usuariodato.username }}</p>
             <button id="tur_edit" class="edit-button" data-bs-toggle="collapse" data-bs-target="#collapseExample"
-                aria-expanded="false" aria-controls="collapseExample">Editar Perfil</button>
-                <i class="fa-duotone fa-solid fa-circle-question" id="duda"></i>
+                aria-expanded="false" aria-controls="collapseExample">Edit Profile</button>
+                
         </div>
     </div>
 
     <div class="collapse" id="collapseExample">
-        <form method="post" id="form-perfil"  action="{% url 'perfil' %}" enctype="multipart/form-data">
+        <form method="post" id="form-perfil" action="{% url 'perfil' %}" enctype="multipart/form-data">
             {% csrf_token %}
             <div id="per123" class="perfil-editar">
                 <div class="perfil_cambios">
-                    <label for="cambiar_nombre">Cambiar Nombre de Usuario: </label>
-                    <input type="text" placeholder="Nuevo Nombre" id="cambiar_nombre" name="nuevo_nombre">
+                    <label for="cambiar_nombre">Change Username: </label>
+                    <input type="text" placeholder="New Name" id="cambiar_nombre" name="nuevo_nombre">
                 </div>
                 <div class="perfil_cambios">
-                    <label for="contra_cambiar">Cambiar contraseña: </label>
+                    <label for="contra_cambiar">Change Password: </label>
                     <input type="password" placeholder="********" id="contra_cambiar" name="nueva_contrasena">
                 </div>
             </div>
     
             <div class="botonesss">
                 <label id="edi_die" class="edit-button" data-bs-toggle="collapse" data-bs-target="#collapseExample_dieta"
-                       aria-expanded="false" aria-controls="collapseExample_dieta">Editar las dietas</label>
+                       aria-expanded="false" aria-controls="collapseExample_dieta">Edit Diets</label>
     
                 <label id="edi_intole" class="edit-button" data-bs-toggle="collapse" data-bs-target="#collapseExample_intole"
-                       aria-expanded="false" aria-controls="collapseExample_intole">Editar las Intolerancias</label>
+                       aria-expanded="false" aria-controls="collapseExample_intole">Edit Intolerances</label>
 
-                       <label id="foto_per" class="edit-button" data-bs-toggle="collapse" data-bs-target="#collapseExample_imag_perfil"
-                       aria-expanded="false" aria-controls="collapseExample_imag_perfil">añadir foto de perfil</label>
+                <label id="foto_per" class="edit-button" data-bs-toggle="collapse" data-bs-target="#collapseExample_imag_perfil"
+                       aria-expanded="false" aria-controls="collapseExample_imag_perfil">Add Profile Picture</label>
     
-                <button class="edit-button2" type="submit">Enviar cambios</button>
+                <button class="edit-button2" type="submit">Submit Changes</button>
             </div>
     
-            <!-- Dietas -->
+            <!-- Diets -->
             <div class="collapse" id="collapseExample_dieta">
-                <span>Seleccione las dietas de su preferencia</span>
+                <span>Select your preferred diets</span>
                 <div class="card card-body">
                     <div class="row">
                         {% for diett in dietas %}
                         <div class="col-6 col-sm-4">
-                            <input  class="dietas-check" type="checkbox" name="dietas" id="dieta{{ forloop.counter }}" 
+                            <input class="dietas-check" type="checkbox" name="dietas" id="dieta{{ forloop.counter }}" 
                                    value="{{ diett.id }}" 
                                    {% if diett.id in dieta_id %}checked{% endif %}>
                             <label for="dieta{{ forloop.counter }}">{{ diett.tipo_dieta }}</label>
-                            <!-- Modal para descripción -->
+                            <!-- Modal for Description -->
                             <i class="fa-duotone fa-solid fa-circle-question" data-bs-toggle="modal"
                                data-bs-target="#modalDieta{{ forloop.counter }}"></i>
     
@@ -85,7 +83,7 @@
                                         </div>
                                         <div class="modal-footer">
                                             <button type="button" class="btn btn-secondary"
-                                                    data-bs-dismiss="modal">Cerrar</button>
+                                                    data-bs-dismiss="modal">Close</button>
                                         </div>
                                     </div>
                                 </div>
@@ -96,18 +94,18 @@
                 </div>
             </div>
     
-            <!-- Intolerancias -->
+            <!-- Intolerances -->
             <div class="collapse" id="collapseExample_intole">
-                <span>Seleccione las Intolerancias de alimentos que posee</span>
+                <span>Select the food intolerances you have</span>
                 <div class="card card-body">
                     <div class="row">
                         {% for intolee in intolerancias %}
                         <div class="col-6 col-sm-4">
-                            <input  class="intolerancias-check" type="checkbox" name="intolerancias" id="intole{{ forloop.counter }}" 
+                            <input class="intolerancias-check" type="checkbox" name="intolerancias" id="intole{{ forloop.counter }}" 
                                    value="{{ intolee.id }}" 
                                    {% if intolee.id in intolerancia_id %}checked{% endif %}>
                             <label for="intole{{ forloop.counter }}">{{ intolee.tipo_intolerancia }}</label>
-                            <!-- Modal para descripción -->
+                            <!-- Modal for Description -->
                             <i class="fa-duotone fa-solid fa-circle-question" data-bs-toggle="modal"
                                data-bs-target="#modalIntolerancia{{ forloop.counter }}"></i>
     
@@ -127,7 +125,7 @@
                                         </div>
                                         <div class="modal-footer">
                                             <button type="button" class="btn btn-secondary"
-                                                    data-bs-dismiss="modal">Cerrar</button>
+                                                    data-bs-dismiss="modal">Close</button>
                                         </div>
                                     </div>
                                 </div>
@@ -146,58 +144,93 @@
             </div>
             {% endif %}
             
-
-    <div class="collapse" id="collapseExample_imag_perfil">
-        <span>Seleccione las dietas de su preferencia</span>
-        <div class="card card-body">
-            <div class="row">
-                <div class="image-upload-container">
-                    <label for="file-input" class="upload-area" id="drop-area">
-                      <p>Arrastra y suelta tu imagen aquí, o haz clic para seleccionar</p>
-                      <input type="file" id="file-input" name="imagen" accept="image/*" hidden>
-                    </label>
-                    <div id="preview-container">
-                      <p id="no-preview">No se ha seleccionado ninguna imagen</p>
-                      <img id="preview" src="#" alt="Vista previa" style="display: none;">
-                      <label id="remove-image" style="display: none;">Quitar imagen</label>
+            <!-- Profile Picture Upload -->
+            <div class="collapse" id="collapseExample_imag_perfil">
+                <span>Add your profile picture</span>
+                <div class="card card-body">
+                    <div class="row">
+                        <div class="image-upload-container">
+                            <label for="file-input" class="upload-area" id="drop-area">
+                                <p>Drag and drop your image here, or click to select</p>
+                                <input type="file" id="file-input" name="imagen" accept="image/*" hidden>
+                            </label>
+                            <div id="preview-container">
+                                <p id="no-preview">No image selected</p>
+                                <img id="preview" src="#" alt="Preview" style="display: none;">
+                                <label id="remove-image" style="display: none;">Remove image</label>
+                            </div>
+                        </div>
                     </div>
-                  </div>
-                  
-                  
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Additional Sections -->
+    <div class="profile-links">
+        <a data-bs-toggle="collapse" href="#collapseExample_Favorita" role="button" aria-expanded="false" aria-controls="collapseExample_Favorita">Favorite Recipes</a>
+        <a data-bs-toggle="collapse" href="#collapseExample_Recientes" role="button" aria-expanded="false" aria-controls="collapseExample_Recientes">Recent Recipes</a>
+        <a data-bs-toggle="collapse" href="#collapseExample_plancomida" role="button" aria-expanded="false" aria-controls="collapseExample_plancomida">Meal Plan</a>
+    </div>
+
+    <!-- Favorite Recipes Collapse -->
+    <div class="collapse" id="collapseExample_Favorita">
+        <div class="card card-body">
+            <div id="favorite-recipes-list">
+                {% for receta in recetas_seguidas %}
+                    {% if receta.Favorita %}
+                    <div class="favorite-item" data-receta-id="{{ receta.receta_id }}">
+                        <img src="{{ receta.url_imagen }}" alt="Favorite Recipe" class="favorite-img">
+                        <div class="favorite-info">
+                            <p class="recipe-title">{{ receta.nombre_receta }}</p>
+                            <p class="recipe-desc">
+                                <a href="{% url 'recetas' i=receta.receta_id %}" class="btn btn-primary">View Recipe</a>
+                            </p>
+                        </div>
+                    </div>
+                    {% endif %}
+                {% endfor %}
             </div>
         </div>
     </div>
-</form>
-</div>
-
-
-
-    <div class="profile-links">
-        <a href="#">Recetas Favoritas</a>
-        <a href="#">Recetas Recientes</a>
-        <a  data-bs-toggle="collapse" href="#collapseExample_plancomida" role="button" aria-expanded="false" aria-controls="collapseExample_plancomida">Plan de Comidas</a>
-    </div>
-
-      
-      <div class="collapse" id="collapseExample_plancomida">
+    
+   
+    <div class="collapse" id="collapseExample_Recientes">
         <div class="card card-body">
-         
-            <h3>Plan de Comidas</h3>
-      
-            <!-- Mostrar Plan Existente -->
+            <div id="recent-recipes-list">
+                {% for receta in recetas_recientes %}
+                <div class="favorite-item">
+                    <img src="{{ receta.url_imagen }}" alt="Favorite recipe" class="favorite-img">
+                    <div class="favorite-info">
+                        <p class="recipe-title">{{ receta.nombre_receta }}</p>
+                        <p class="recipe-desc">
+                            <a href="{% url 'recetas' i=receta.receta_id %}" class="btn btn-primary">View Recipe</a>
+                        </p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="collapse" id="collapseExample_plancomida">
+        <div class="card card-body">
+            <h3>Meal Plan</h3>
+          
+            <!-- Show Existing Plan -->
             <div>
-                <h4>Tu Plan Actual</h4>
+                <h4>Your Current Plan</h4>
                 <table class="table table-bordered">
                     <thead>
                         <tr>
-                            <th>Receta</th>
-                            <th>Fecha</th>
-                            <th>Hora</th>
-                            <th>Acciones</th>
+                            <th>Recipe</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody id="plan-comida">
-                        <!-- El contenido se generará dinámicamente desde el servidor -->
+                        <!-- Content will be dynamically generated from the server -->
                         {% for item in plan_actual %}
                         <tr>
                             <td>
@@ -205,11 +238,11 @@
                                 {{ item.nombre_receta }}
                             </td>
                             <td>{{ item.fecha_programada }}</td>
-                            <td>{{ item.hora_programada|default:"Sin Hora" }}</td>
+                            <td>{{ item.hora_programada|default:"No Time" }}</td>
                             <td>
                                 <form action="{% url 'eliminar_plan_comida' item.id %}" method="post" style="display:inline;">
                                     {% csrf_token %}
-                                    <input type="submit" value="Eliminar" class="btn btn-danger btn-sm">
+                                    <input type="submit" value="Delete" class="btn btn-danger btn-sm">
                                 </form>
                             </td>
                         </tr>
@@ -218,46 +251,44 @@
                 </table>
             </div>
       
-            <!-- Añadir Nueva Receta al Plan -->
-            <div>
-                <h4>Añadir Receta al Plan</h4>
-                <form action="{% url 'crear_plan_comida' %}" method="post">
-                    {% csrf_token %}
-                    <div class="mb-3">
-                        <label for="receta" class="form-label">Seleccionar Receta</label>
-                        <select id="receta123" name="receta_id" class="form-select" required>
-                            <option value="">-- Selecciona una receta --</option>
-                            {% for receta in recetas_seguidas %}
-                            <option value="{{ receta.receta_id }}" data-nombre="{{ receta.nombre_receta }}" data-imagen="{{ receta.url_imagen }}">
-                                {{ receta.nombre_receta }}
-                            </option>
-                            {% endfor %}
-                        </select>
-                    </div>
-                    <div class="mb-3">
-                        <label for="fecha" class="form-label">Fecha</label>
-                        <input type="date" id="fecha" name="fecha_programada" class="form-control" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="hora" class="form-label">Hora (opcional)</label>
-                        <input type="time" id="hora" name="hora_programada" class="form-control">
-                    </div>
-                    <input type="hidden" id="nombre_receta" name="nombre_receta">
-                    <input type="hidden" id="imagen_receta" name="imagen_receta">
-                    <button type="submit" class="btn btn-primary">Guardar</button>
-                </form>
-            </div>
-
-
+           <!-- Add New Recipe to Plan -->
+<div>
+    <h4>Add Recipe to Plan</h4>
+    <form action="{% url 'crear_plan_comida' %}" method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="receta" class="form-label">Select Recipe</label>
+            <select id="receta123" name="receta_id" class="form-select" required>
+                <option value="">-- Select a recipe --</option>
+                {% for receta in recetas_seguidas %}
+                <option value="{{ receta.receta_id }}" data-nombre="{{ receta.nombre_receta }}" data-imagen="{{ receta.url_imagen }}">
+                    {{ receta.nombre_receta }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="fecha" class="form-label">Date</label>
+            <input type="date" id="fecha" name="fecha_programada" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label for="hora" class="form-label">Time (optional)</label>
+            <input type="time" id="hora" name="hora_programada" class="form-control">
+        </div>
+        <input type="hidden" id="nombre_receta" name="nombre_receta">
+        <input type="hidden" id="imagen_receta" name="imagen_receta">
+        <button type="submit" class="btn btn-primary">Save</button>
+    </form>
+</div>
 
         </div>
       </div>
 
 
-    <div class="profile-details">
-        <h2>Información Personal</h2>
+      <div class="profile-details">
+        <h2>Personal Information</h2>
         <p><strong>Email:</strong> {{usuariodato.email}}</p>
-        <p><strong>Dietas: </strong>
+        <p><strong>Diets:</strong>
             <ul>
                 {% for diett in dietas %}
                 {% if diett.id in dieta_id %}
@@ -266,10 +297,8 @@
                 {% endfor %}
             </ul>
         </p>
-      
-
-        <p><strong>Intolerancias: </strong>
-          
+    
+        <p><strong>Intolerances:</strong>
             <ul>
                 {% for intolee in intolerancias %}
                 {% if intolee.id in intolerancia_id %}
@@ -277,27 +306,43 @@
                 {% endif %}
                 {% endfor %}
             </ul>
-            
         </p>
     </div>
+    
     <div class="profile-favorites">
-        <h2>Recetas Favoritas</h2>
+        <h2>Following Recipes</h2>
         {% if recetas_seguidas %}
-    {% for receta in recetas_seguidas %}
-        <div class="favorite-item">
-            <img src="{{ receta.url_imagen }}" alt="Receta favorita" class="favorite-img">
-            <div class="favorite-info">
-                <p class="recipe-title">{{ receta.nombre_receta }}</p>
-                <p class="recipe-desc">
-                    <a href="{% url 'recetas' i=receta.receta_id %}" class="btn btn-primary">Ver Receta</a>
-                </p>
+        <form id="favorito-receta-form" method="post">
+            {% csrf_token %}
+            {% for receta in recetas_seguidas %}
+            <div class="favorite-item">
+                <img src="{{ receta.url_imagen }}" alt="Favorite recipe" class="favorite-img">
+                <div class="favorite-info">
+                    <p class="recipe-title">{{ receta.nombre_receta }}</p>
+                    <p class="recipe-desc">
+                        <a href="{% url 'recetas' i=receta.receta_id %}" class="btn btn-primary">View Recipe</a>
+                        <button 
+                            type="button" 
+                            class="btn btn-primary toggle-favorite-btn" 
+                            data-receta-id="{{ receta.receta_id }}" 
+                            data-favorita="{{ receta.Favorita|yesno:'true,false' }}" 
+                            data-url="{% url 'favorito_receta' %}">
+                            {% if receta.Favorita %}
+                                Remove from Favorites
+                            {% else %}
+                                Add to Favorites
+                            {% endif %}
+                        </button>
+                    </p>
+                </div>
             </div>
-        </div>
-    {% endfor %}
-{% else %}
-    <p>No sigues ninguna receta.</p>
-{% endif %}
-
+            {% endfor %}
+        </form>
+        {% else %}
+        <p>You are not following any recipes.</p>
+        {% endif %}
+    </div>
+    
       
     </div>
 </div>

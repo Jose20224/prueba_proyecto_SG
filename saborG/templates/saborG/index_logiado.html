@@ -16,17 +16,17 @@
 
     <div class="contenedor" id="aleatori">
         <div class="titulo_buscador">
-            <h3>Buscar recetas aleatorias</h3>
+            <h3>Search Random Recipes</h3> 
         </div>
         <form class="formulario" action="{% url 'Buscar_recetas_login' %}" method="get">
 
             <div class="filter">
                 <p class="d-inline-flex">
-                    <input class="buscar" type="submit" value="Buscar">
+                    <input class="buscar" type="submit" value="Search">
                     <button id="filter23" class="btn btn-secondary" type="button" data-bs-toggle="collapse"
-                        data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
-                        filtrar por comida:
-                    </button>
+                    data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+                    Filter by Food Type:
+                </button>
                     <input type="hidden" name="fil_hide" value="comida">
                 </p>
                 <div class="collapse" id="collapseExample">
@@ -35,7 +35,7 @@
                             {% for fil in tipo_comida %}
                             <!-- Opciones de filtro -->
                             <div class="col-6 col-sm-4">
-                                <input type="checkbox" name="categoria" id="valor{{forloop.counter}}" value="{{fil.tipo_comida}}">
+                                <input type="checkbox" name="categoria" id="valor{{forloop.counter}}" value="{{fil.tipo_comida}}" class="tipo-comida-check">
                                 <label for="valor{{forloop.counter}}">{{fil.tipo_comida}}</label>
                                 <!--============================================================-->
                                 <i class="fa-duotone fa-solid fa-circle-question" data-bs-toggle="modal"
@@ -63,7 +63,7 @@
                                   <!--============================================================-->
                             </div>
                             {% empty %}
-                            <h4>No hay Dietas disponibles</h4>
+                            <h4>No Diets Available</h4>
                             
                             {% endfor %}
                         </div>
@@ -84,11 +84,15 @@
                         <div class="col-9 col-sm-6 col-md-4 mb-3  d-none d-sm-block">
                         {% endif %}    
                         <div class="card card-custom">
+                            {% if rece.imagen == 'no_img' %}
+                            <img src="{% static 'saborG/ICON/3.png' %}" class="card-img-top" alt="...">
+                            {% else %}
                             <img src="{{rece.imagen}}" class="card-img-top" alt="...">
+                            {% endif %}
                             <div class="card-body">
                                 <h5 class="card-title">{{rece.nombre}}</h5>
                                 <p class="card-text">{{rece.summary}}</p>
-                                <a href="{% url 'recetas' i=rece.id  %}" class="bto">Ver Receta</a>
+                                <a href="{% url 'recetas' i=rece.id  %}" class="bto">View Recipe</a>
                             </div>
                         </div>
                     </div>
@@ -107,7 +111,7 @@
 <!--===============================================-->
     <div class="contenedor" id="tip_dieta">
         <div class="titulo_buscador">
-            <h3>Buscar recetas por dietas</h3>
+            <h3>Search Recipes by Diet</h3>
         </div>
         <form class="formulario" action="{% url 'Buscar_recetas_login' %}" method="get">
 
@@ -115,18 +119,18 @@
                 <p class="d-inline-flex">
                     <input class="buscar" type="submit" value="Buscar">
                     <button id="buton_dieta" class="btn btn-secondary" type="button" data-bs-toggle="collapse"
-                        data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
-                        filtrar por:
-                    </button>
+                    data-bs-target="#collapseExample_dieta" aria-expanded="false" aria-controls="collapseExample_dieta">
+                    Filter by:
+                </button>
                     <input type="hidden" name="fil_hide" value="dieta">
                 </p>
-                <div class="collapse" id="collapseExample">
+                <div class="collapse" id="collapseExample_dieta">
                     <div class="card card-body">
                         <div class="row">
                             {% for fil in dieta %}
                             <!-- Opciones de filtro -->
                             <div class="col-6 col-sm-4">
-                                <input type="checkbox" name="categoria" id="valor{{forloop.counter}}" value="{{fil.tipo_dieta}}" >
+                                <input type="checkbox" name="categoria" id="valor{{forloop.counter}}" value="{{fil.tipo_dieta}}" class="tipo-dieta-check">
                                 <label for="valor{{forloop.counter}}">{{fil.tipo_dieta}}</label>
                                 <!--============================================================-->
                                 <i class="fa-duotone fa-solid fa-circle-question" data-bs-toggle="modal"
@@ -175,11 +179,15 @@
                         <div class="col-9 col-sm-6 col-md-4 mb-3  d-none d-sm-block">
                         {% endif %}    
                         <div class="card card-custom">
+                            {% if rece.imagen == 'no_img' %}
+                            <img src="{% static 'saborG/ICON/3.png' %}" class="card-img-top" alt="...">
+                            {% else %}
                             <img src="{{rece.imagen}}" class="card-img-top" alt="...">
+                            {% endif %}
                             <div class="card-body">
                                 <h5 class="card-title">{{rece.nombre}}</h5>
                                 <p class="card-text">{{rece.summary}}</p>
-                                <a href="{% url 'recetas' i=rece.id %}" class="bto">Ver Receta</a>
+                                <a href="{% url 'recetas' i=rece.id %}" class="bto">View Recipe</a>
                             </div>
                         </div>
                     </div>
@@ -197,13 +205,13 @@
 <!--===============================================-->
 <div class="contenedor" id="personal_buscar">
     <div class="titulo_buscador">
-            <h3>Buscar recetas personalizadas</h3>
+        <h3>Search Personalized Recipes</h3>
         </div>
         <form class="formulario" action="{% url 'Buscar_recetas_login' %}" method="get">
 
             <div class="filter">
                 <p id="personal_bus" class="d-inline-flex">
-                    <input class="buscar" type="submit" value="Buscar">
+                    <input class="buscar" type="submit" value="Search">
                     <input type="hidden" name="fil_hide" value="personal">
                 </div>
                 
@@ -221,17 +229,21 @@
                         <div class="col-9 col-sm-6 col-md-4 mb-3  d-none d-sm-block">
                         {% endif %}    
                         <div class="card card-custom">
+                            {% if rece.imagen == 'no_img' %}
+                            <img src="{% static 'saborG/ICON/3.png' %}" class="card-img-top" alt="...">
+                            {% else %}
                             <img src="{{rece.imagen}}" class="card-img-top" alt="...">
+                            {% endif %}
                             <div class="card-body">
                                 <h5 class="card-title">{{rece.nombre}}</h5>
                                 <p class="card-text">{{rece.summary}}</p>
-                                <a href="{% url 'recetas' i=rece.id %}" class="bto">Ver Receta</a>
+                                <a href="{% url 'recetas' i=rece.id %}" class="bto">View Recipe</a>
                             </div>
                         </div>
                     </div>
                     {% endif %} 
                     {% empty %}
-                    <h4>No hay recetas disponibles</h4>
+                    <h4>No Recipes Available</h4>
                     
                     {% endfor %}
                     

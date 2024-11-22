@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         const comentarioHTML = `
                             <div class="card mb-2">
                                 <div class="card-body">
-                                    <h5 class="card-title">Comentario de: ${data.nombre}</h5>
+                                    <h5 class="card-title">Review by: ${data.nombre}</h5>
                                     <p class="card-text">${data.contenido}</p>
                                     <p class="card-text"><small class="text-muted">${data.fecha}</small></p>
                                 </div>

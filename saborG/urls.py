@@ -23,7 +23,7 @@ urlpatterns =[
      path('verificar_primer_ves/', views.verificar_primer_ves, name='verificar_primer_ves'),
     path('Buscar_recetas_login',views.Buscar_recetas_login,name='Buscar_recetas_login'),
 
-
+    path('favorito_receta',views.favorito_receta,name='favorito_receta'),
 
     path('plan-comida/crear/', views.crear_plan_comida, name='crear_plan_comida'),
     path('plan-comida/eliminar/<int:id>/', views.eliminar_plan_comida, name='eliminar_plan_comida'),

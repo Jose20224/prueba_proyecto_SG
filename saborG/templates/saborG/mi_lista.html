@@ -12,7 +12,7 @@
 <div class="container mt-5">
     <!-- Listado de recetas seguidas -->
     <div class="mt-5">
-        <h3>Recetas que sigues</h3>
+        <h3>Recipes you follow</h3>
 
         <!-- Recetas seguidas desde la sesión -->
         <div>
@@ -25,7 +25,7 @@
                             <img src="{{ receta.url_imagen }}" class="card-img-top" alt="{{ receta.nombre_receta }}">
                             <div class="card-body">
                                 <h5 class="card-title">{{ receta.nombre_receta }}</h5>
-                                <a href="{% url 'recetas' i=receta.receta_id %}" class="btn btn-primary">Ver Receta</a>
+                                <a href="{% url 'recetas' i=receta.receta_id %}" class="btn btn-primary">View Recipe</a>
                             </div>
                         </div>
                     </div>

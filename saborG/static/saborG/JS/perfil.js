@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (seleccionados > maxSeleccion) {
                     // Si excede el máximo, desmarcar el checkbox actual
                     checkbox.checked = false;
-                    alert('solo puede selecionar 5 elementos')
+                    alert('You can only select 5 items')
                     // Mostrar mensaje de error
                     errorElement.textContent = `Solo puedes seleccionar hasta ${maxSeleccion} ${tipo}.`;
                     errorElement.style.color = "red";
@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // Verificar si al menos un campo está lleno
         if (nombre || contraseña) {
             // Mostrar alerta de confirmación
-            const confirmar = confirm("¿Estás seguro de que deseas actualizar los datos?");
+            const confirmar = confirm("Are you sure you want to update the data?");
             if (confirmar) {
                 form.submit(); // Si confirma, enviar el formulario
             } else {
@@ -135,30 +135,59 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById('imagen_receta').value = selectedOption.dataset.imagen || '';
 });
 
+document.querySelectorAll('.toggle-favorite-btn').forEach(button => {
+    button.addEventListener('click', function () {
+        const recetaId = this.getAttribute('data-receta-id');
+        const esFavorita = this.getAttribute('data-favorita') === 'true';
+        const url = this.getAttribute('data-url');
 
-  //comienzo del codigo por tur
+        fetch(url, {
+            method: "POST",
+            headers: {
+                "X-CSRFToken": document.querySelector('[name=csrfmiddlewaretoken]').value,
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                receta_id: recetaId,
+                favorita: !esFavorita
+            })
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Actualiza el botón dinámicamente
+                    this.setAttribute('data-favorita', data.favorita.toString());
+                    this.textContent = data.favorita ? "Remove from favorites" : "Add to Favorites";
 
-  const driver = window.driver.js.driver;
+                    // Actualiza la lista de favoritos
+                    const favoritesList = document.getElementById('favorite-recipes-list');
 
-  const edit_perfil = document.getElementById('tur_edit')
-
-
-const driverObj = driver({
-    showProgress: true,
-    steps: [
-      { element: '#per123', popover: { title: 'Cambia nombre o contraseña', description: 'Aqui le permitira cambiar su nombre de usuario o contraseña si quiere', side: "right", align: 'start' }},
-      { element: '#edi_die ', popover: { title: 'Filtrar por tipo de Dietas', description: 'podra elegir 5 dietas que le permitira ayudar a la busqueda de nuevas recetas', side: "bottom", align: 'start' }},
-      { element: '#edi_intole', popover: { title: 'Filtrar intolerancia', description: 'Podra elegir 5 intolerancias para permitir buscar recetas que no contenga ingredientes dañino para su salud', side: "bottom", align: 'start' }},
-      { element: '#foto_per', popover: { title: 'Foto de perfil', description: 'Podra cambiarse su foto de perfil', side: "left", align: 'start' }},
-      { popover: { title: 'Gracias por hacer el recorrido', description: 'Este es el fin del recorrido, a disfrutar de la nueva comida que podras hacer' } }
-    ]
-  });
-  
-  const dud = document.getElementById('duda')
-
-  dud.addEventListener('click',()=> {
-    console.log('holas')
-    driverObj.drive();
-    
-
-  })
+                    if (data.favorita) {
+                        // Añadir la receta a la lista de favoritos
+                        const favoriteItem = document.createElement('div');
+                        favoriteItem.classList.add('favorite-item');
+                        favoriteItem.setAttribute('data-receta-id', recetaId);
+                        favoriteItem.innerHTML = `
+                            <img src="${data.url_imagen}" alt="Receta favorita" class="favorite-img">
+                            <div class="favorite-info">
+                                <p class="recipe-title">${data.nombre_receta}</p>
+                                <p class="recipe-desc">
+                                    <a href="/recetas/${recetaId}" class="btn btn-primary">Ver Receta</a>
+                                </p>
+                            </div>
+                        `;
+                        favoritesList.appendChild(favoriteItem);
+                    } else {
+                        // Eliminar la receta de la lista de favoritos
+                        const favoriteItem = favoritesList.querySelector(`[data-receta-id="${recetaId}"]`);
+                        if (favoriteItem) {
+                            favoriteItem.remove();
+                        }
+                    }
+                } else {
+                    alert("Hubo un problema al cambiar el estado de favorito.");
+                }
+            })
+            .catch(error => console.error("Error:", error));
+    });
+});

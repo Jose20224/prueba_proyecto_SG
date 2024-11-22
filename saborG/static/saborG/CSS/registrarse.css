@@ -49,14 +49,14 @@
     bottom: 35px;
 }
 
-.form-section label {
+.form-section>.Register_from label {
     font-size: 20px;
     color: #000000;
     margin-bottom: 5px;
     font-family: Arial, Helvetica, sans-serif;
 }
 
-.form-section input {
+.form-section>.Register_from> input {
     width: 100%;
     padding: 8px;
     margin-bottom: 25px;
@@ -67,11 +67,11 @@
     box-shadow: 4px 5px 12px rgb(71, 71, 71);
 }
 
-.form-section input:hover{
+.form-section>.Register_from> input:hover{
     border: 2.5px solid black;
 }
 
-.form-section button {
+.form-section >.Register_from >button {
     background-color: #4ab5ac;
     color: white;
     padding: 10px;
@@ -84,7 +84,7 @@
     box-shadow: 3px 3px 12px rgb(0, 0, 0.7);
 }
 
-.form-section button:hover {
+.form-section>.Register_from> button:hover {
     background-color: #3a9f95;
 }
 
@@ -96,4 +96,59 @@
     
     margin-top: 30px;
     
+    }
+
+
+    @media (max-width: 976px) {
+
+        .container{
+            height:28rem;
+
+        }
+
+        .image-section{
+            width: 40%;
+            height: 40%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-section>img{
+            width: 85%;
+            height: 100%;
+        }
+
+        .form-section>h2{
+            font-size: 23px;
+        }
+
+
+        
+        .form-section>.Register_from>label{
+
+            font-size: 12px;
+            margin-bottom: 8px;
+
+        }
+
+        .form-section>.Register_from>input{
+
+            font-size: 8px;
+            margin-bottom: 8px;
+
+        }
+    
+        
+        .form-section >.Register_from >button {
+
+            padding: 5px;
+            margin-top: 10px;
+            border-radius: 20px;
+            font-size: 12px;
+   
+        }
+
+
+
     }

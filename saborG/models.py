@@ -103,6 +103,7 @@ class RecetaSeguida(models.Model):
     nombre_receta = models.CharField(max_length=255)
     url_imagen = models.URLField(blank=True, null=True)
     fecha_seguida = models.DateTimeField(auto_now_add=True)
+    Favorita = models.BooleanField(default=False)
 
     def __str__(self):
         return f"{self.usuario.username} sigue {self.nombre_receta}"

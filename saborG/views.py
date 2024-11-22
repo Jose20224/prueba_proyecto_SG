@@ -77,7 +77,7 @@ def login(request):
                     "username":username })
         else:
             return render(request, "saborG/login.html", {
-                "message": "Nombre de usuario y/o contraseña incorrectos."
+                "message": "Incorrect username and/or password."
             })
     else:
         return render(request, "saborG/login.html")
@@ -97,7 +97,12 @@ def registrarse(request):
 
         if User.objects.filter(email=email).exists():
             return render(request, "saborG/registrarse.html", {
-            "message": "El correo electrónico ya está registrado."
+            "message": "The email is already registered."
+            })
+        
+        if User.objects.filter(username=username).exists():
+            return render(request, "saborG/registrarse.html", {
+            "message": "Username is already registered."
             })
 
         # Ensure password matches confirmation
@@ -129,9 +134,9 @@ def registrarse(request):
             complemento_usuario.save()
 
 
-            subject = 'Código de Verificación'
+            subject = 'Verification Code'
             # Mensaje en texto plano (opcional como fallback para clientes que no aceptan HTML)
-            message = f'Para confirmar tu correo electrónico se ha mandado un codigo'
+            message = f'To confirm your email, a code has been sent'
             
             # Dirección de origen del correo
             email_from = settings.EMAIL_HOST_USER
@@ -184,13 +189,13 @@ def confirmar_codigo(request):
             else:
                
                 return render(request, 'saborG/confirmar_codigo.html', {
-                    "message": "El código de activación no es válido. Por favor, inténtalo de nuevo."
+                    "message": "The activation code is invalid. Please try again."
                 ,'username':username})
 
         except User.DoesNotExist:
             
             return render(request, 'saborG/confirmar_codigo.html', {
-                "message": "El usuario no existe. Por favor, verifica el nombre de usuario."
+                "message": "The user does not exist. Please verify the username."
             })
 
    
@@ -214,7 +219,7 @@ def perfil(request):
 
         if nuevo_nombre and nuevo_nombre != usuario.username:
             if User.objects.filter(username=nuevo_nombre).exists():
-                mensaje_nombre_existente = "El nombre de usuario ya existe. Por favor, elija otro."
+                mensaje_nombre_existente = "The username already exists. Please choose another."
             else:
                 usuario.username = nuevo_nombre
 
@@ -248,7 +253,7 @@ def perfil(request):
         if mensaje_nombre_existente:
             messages.error(request, mensaje_nombre_existente)
         else:
-            messages.success(request, "Perfil actualizado con éxito.")
+            messages.success(request, "Successfully updated profile.")
 
         return redirect('perfil')
 
@@ -263,7 +268,7 @@ def perfil(request):
         # Recuperar recetas seguidas desde el modelo
         recetas_seguidas = RecetaSeguida.objects.filter(usuario=usuario)
 
-       
+        recetas_recientes = RecetaSeguida.objects.filter(usuario=request.user).order_by('-fecha_seguida')[:3]
 
         # Obtener el plan de comidas del usuario actual
         plan_actual = CalendarioReceta.objects.filter(usuario=request.user).order_by('fecha_programada', 'hora_programada')
@@ -282,6 +287,7 @@ def perfil(request):
                 'intolerancias': intolerancias,
                 'recetas_seguidas': recetas_seguidas,
                 'plan_actual': plan_actual,
+                'recetas_recientes': recetas_recientes,
             }
         )
 
@@ -299,8 +305,8 @@ def enviar_nombre(request):
         # Verificar si el usuario existe
     usuario = User.objects.filter(email=ema) # Obtiene el primer usuario con ese correo
     if usuario:
-        subject = 'Código de Verificación'
-        message = f'Solicitaste tu nombre de usuario.'
+        subject = 'Verification Code'
+        message = f'You asked for your username.'
         email_from = settings.EMAIL_HOST_USER
 
             # Renderizar el contenido HTML
@@ -324,7 +330,7 @@ def enviar_nombre(request):
     else:
         return render(request, 'saborG/recuperar_cuenta.html', {
                 
-                'error': 'No se encontró un usuario con ese correo.'  # Mensaje de error
+                'error': 'A user was not found with that email.'  # Mensaje de error
             }) 
 
 
@@ -345,9 +351,9 @@ def recuperar_contra(request):
 
         nombre = User.objects.filter(email=correo)
 
-        subject = 'Código de Verificación'
+        subject = 'Verification Code'
                 # Mensaje en texto plano (opcional como fallback para clientes que no aceptan HTML)
-        message = f'Su codigo para poder cambiar su contraseña es el siguente {codigo} \n  Este codigo es valido solo por 20 minutos'
+        message = f'Your code to be able to change your password, {codigo} \n  This code is valid only for 20 minutes'
         
                 # Dirección de origen del correo
         email_from = settings.EMAIL_HOST_USER
@@ -395,13 +401,13 @@ def codigo(request):
                 # Eliminar el código después de su uso
                 del codigos_recuperacion[codi]
                 
-                mesaje = 'Su contraseña ha sido cambiada exitosamente'
+                
                 return redirect('login')
             
             else:
                 # Eliminar el código si ha expirado
                 del codigos_recuperacion[codi]
-                mensaje = 'El codigo a expirado'
+                
                 return redirect('recuperar_contra')
     else:
         return render(request,'saborG/codigo.html')
@@ -687,3 +693,27 @@ def eliminar_plan_comida(request, id):
     except CalendarioReceta.DoesNotExist:
         pass
     return redirect('perfil')
+
+
+
+@csrf_exempt
+@login_required
+def favorito_receta(request):
+    if request.method == "POST" and request.user.is_authenticated:
+        data = json.loads(request.body)
+        receta_id = data.get("receta_id")
+        favorita = data.get("favorita")
+
+        receta = get_object_or_404(RecetaSeguida, usuario=request.user, receta_id=receta_id)
+        receta.Favorita = favorita
+        receta.save()
+
+        return JsonResponse({
+            "success": True,
+            "favorita": receta.Favorita,
+            "receta_id": receta.receta_id,
+            "nombre_receta": receta.nombre_receta,
+            "url_imagen": receta.url_imagen,
+        })
+
+    return JsonResponse({"success": False}, status=400)

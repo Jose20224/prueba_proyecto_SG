@@ -14,24 +14,25 @@
         <img class="image" src="{% static 'saborG/ICON/3.png'%}" alt="...">
     </div>
     <div class="form-section">
-        <h2>Registrar</h2>
+        <h2>Register</h2>
 
-        <form action="{% url 'registrarse' %}" method="post">
-            {% csrf_token %}
-            <label for="email">correo electrónico</label>
-            <input type="email" id="email" name="email" placeholder="correo@gmail.com" required>
-            
-            <label for="username">Nombre de usuario</label>
-            <input type="text" id="username" name="username" placeholder="Nombre" required>
-            
-            <label for="password">contraseña</label>
-            <input type="password" id="password" name="password" placeholder="********" required>
-            
-            <label for="confirm-password">confirmar contraseña</label>
-            <input type="password" id="confirm-password" name="confirm-password" placeholder="********" required>
-            
-            <button type="submit">registrarse</button>
-        </form>
+
+<form class="Register_from" action="{% url 'registrarse' %}" method="post" id="register-form">
+    {% csrf_token %}
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" placeholder="Email@gmail.com" required>
+    
+    <label for="username">USername</label>
+    <input type="text" id="username" name="username" placeholder="Username" required>
+    
+    <label for="password">password</label>
+    <input type="password" id="password" name="password" placeholder="********" required>
+    
+    <label for="confirm-password">Confirm password</label>
+    <input type="password" id="confirm-password" name="confirm-password" placeholder="********" required>
+    
+    <button type="submit">Register</button>
+</form>
 
 
       
@@ -44,5 +45,5 @@
 
 <!--scrip que se usan en esta plantilla en especifico-->
 {% block script %}
-    
+    <script src="{% static 'saborG/JS/registro.js' %}"></script>
 {% endblock %}

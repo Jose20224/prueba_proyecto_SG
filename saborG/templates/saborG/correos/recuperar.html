@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <style>
         body {
@@ -55,20 +55,20 @@
     <div class="email-container">
         <!-- Cabecera con logo -->
         <div class="header">
-            <h1>Recuperacion de Cuenta</h1>
+            <h1>Account Recovery</h1>
         </div>
         <!-- Contenido principal -->
         <div class="content">
-            <p>¡Hola!</p>
-            <p>A solicitado su nombre de usuario para iniciar sesion:</p>
+            <p>Hello!</p>
+            <p>You have requested your username to log in:</p>
             {% for us in user%}
             <div class="code">{{ us.username }}</div>
             {%endfor%}
-            <p>Si no solicitaste correo, por favor ignora este mensaje.</p>
+            <p>If you did not request mail, please ignore this message.</p>
         </div>
         <!-- Pie de página -->
         <div class="footer">
-            <p>Este mensaje fue generado automáticamente. Por favor, no respondas a este correo.</p>
+            <p>This message was automatically generated. Please do not respond to this email.</p>
         </div>
     </div>
 </body>

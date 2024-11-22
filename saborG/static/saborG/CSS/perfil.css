@@ -180,6 +180,12 @@
         margin-top: 15px;
     }
 
+    .recipe-desc>.btn{
+        margin: 15px;
+        font-size: small;
+    }
+
+    
 }
 
 .image-upload-container {

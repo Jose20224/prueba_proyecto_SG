@@ -12,25 +12,24 @@
 
 <div class="container">
     <div class="form-section">
-        <h2>codigo de confirmacion</h2>
+        <h2>Confirmation Coden</h2>
         <form class="formulario" action="{% url 'confirmar_codigo'  %}" method="post">
             {% csrf_token %}
             <div class="elementos">
 
-                <label for="text">codigo</label>
+                <label for="text">Code</label>
                 <input type="text" id="text" name="codigo" placeholder="Codigo" required>
                 <input type="hidden" name="username" value="{{ username }}">
                 
             </div>
             
             <div class="links">
-                <button type="submit">enviar codigo</button>
+                <button type="submit">Send Code</button>
             </div>
         </form>
         
-        <div class="alert alert-danger" role="alert">
-            {{message}}
-          </div>
+        <span style="color: red; font-size: medium;">{{message}}
+           </span>
     </div>
 </div>
 

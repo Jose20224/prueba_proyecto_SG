@@ -7,21 +7,22 @@ def populate_diet_and_intolerance(apps, schema_editor):
 
 
     tipos_comida_predeterminados = [
-    {"tipo_comida": "Main Course", "descripcion": "Plato principal de una comida, generalmente con proteínas, vegetales y carbohidratos."},
-    {"tipo_comida": "Side Dish", "descripcion": "Acompañamiento del plato principal, usualmente más pequeño en cantidad, como vegetales, puré de papas o arroz."},
-    {"tipo_comida": "Dessert", "descripcion": "Plato dulce servido al final de la comida, como pasteles, helados o frutas."},
-    {"tipo_comida": "Appetizer", "descripcion": "Pequeña porción de comida servida antes del plato principal, como entradas o tapas."},
-    {"tipo_comida": "Salad", "descripcion": "Combinación de vegetales crudos o cocidos, a menudo acompañada de aderezos, que puede ser un plato principal o acompañamiento."},
-    {"tipo_comida": "Bread", "descripcion": "Producto hecho de harina y agua, generalmente horneado. Se puede servir como acompañamiento o base de otros platos."},
-    {"tipo_comida": "Breakfast", "descripcion": "Comida que se sirve por la mañana, generalmente incluye alimentos como huevos, pan, cereales o frutas."},
-    {"tipo_comida": "Soup", "descripcion": "Plato líquido que puede incluir caldo, verduras, carnes o legumbres. Se sirve como entrada o plato principal."},
-    {"tipo_comida": "Beverage", "descripcion": "Bebida, puede ser alcohólica o no alcohólica, como jugos, refrescos, agua o cócteles."},
-    {"tipo_comida": "Sauce", "descripcion": "Líquido o pasta que se utiliza para complementar o acompañar otros platos, como salsa de tomate o mayonesa."},
-    {"tipo_comida": "Marinade", "descripcion": "Mezcla de líquidos y especias usada para sazonar carnes, pescados u otros alimentos antes de cocinarlos."},
-    {"tipo_comida": "Fingerfood", "descripcion": "Comida pequeña y fácil de comer con las manos, como tapas o bocados."},
-    {"tipo_comida": "Snack", "descripcion": "Comida ligera, generalmente de fácil acceso, que se consume entre comidas, como frutos secos o galletas."},
-    {"tipo_comida": "Drink", "descripcion": "Cualquier bebida, generalmente no alcohólica, que puede ser consumida a lo largo del día."},
-]
+        {"tipo_comida": "Main Course", "descripcion": "The primary dish of a meal, usually including proteins, vegetables, and carbohydrates."},
+        {"tipo_comida": "Side Dish", "descripcion": "A complement to the main dish, usually smaller in portion, such as vegetables, mashed potatoes, or rice."},
+        {"tipo_comida": "Dessert", "descripcion": "A sweet dish served at the end of a meal, such as cakes, ice cream, or fruits."},
+        {"tipo_comida": "Appetizer", "descripcion": "A small portion of food served before the main course, such as starters or tapas."},
+        {"tipo_comida": "Salad", "descripcion": "A combination of raw or cooked vegetables, often accompanied by dressings, which can be a main dish or a side."},
+        {"tipo_comida": "Bread", "descripcion": "A product made from flour and water, usually baked. It can be served as a side or the base for other dishes."},
+        {"tipo_comida": "Breakfast", "descripcion": "A meal served in the morning, usually including foods like eggs, bread, cereals, or fruits."},
+        {"tipo_comida": "Soup", "descripcion": "A liquid dish that may include broth, vegetables, meats, or legumes. It is served as an appetizer or main course."},
+        {"tipo_comida": "Beverage", "descripcion": "A drink, which can be alcoholic or non-alcoholic, such as juices, sodas, water, or cocktails."},
+        {"tipo_comida": "Sauce", "descripcion": "A liquid or paste used to complement or accompany other dishes, such as tomato sauce or mayonnaise."},
+        {"tipo_comida": "Marinade", "descripcion": "A mixture of liquids and spices used to season meats, fish, or other foods before cooking."},
+        {"tipo_comida": "Fingerfood", "descripcion": "Small and easy-to-eat food items, typically eaten with hands, like tapas or bite-sized snacks."},
+        {"tipo_comida": "Snack", "descripcion": "A light and easily accessible food, typically consumed between meals, such as nuts or cookies."},
+        {"tipo_comida": "Drink", "descripcion": "Any beverage, usually non-alcoholic, that can be consumed throughout the day."},
+    ]
+
 
     for tipComida in tipos_comida_predeterminados:
         TipComida.objects.get_or_create(tipo_comida=tipComida["tipo_comida"], defaults={"descripcion": tipComida["descripcion"]})

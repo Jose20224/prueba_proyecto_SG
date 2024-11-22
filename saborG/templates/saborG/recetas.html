@@ -14,40 +14,40 @@
    
     <div class="text-center mb-4">
         <h1 class="display-4">{{receta.Informacion_General.nombre}}</h1>
-        <p class="text-muted">Area donde podras ver todo lo que necesitas para esta Receta</p>
+        <p class="text-muted">Area where you can see everything you need for this Recipe</p>
     </div>
-
-    <!-- Sección de información principal -->
+    
+    <!-- Main information section -->
     <div class="row mb-5">
         <div class="col-md-6">
-            <img src="{{receta.Informacion_General.imagen}}" alt="Ensalada César" class="img-fluid receta-img">
+            <img src="{{receta.Informacion_General.imagen}}" alt="Caesar Salad" class="img-fluid receta-img">
         </div>
         <div class="col-md-6">
             <div class="highlight">
-                <h4>Información General</h4>
-
+                <h4>General Information</h4>
+    
                 {% if receta.Informacion_General.tiempo_preparacion == None %}
-                <p><strong>Tiempo de preparación:</strong> No hay tiempo definido</p>
+                <p><strong>Preparation time:</strong> No time defined</p>
                 {% else %}
-                <p><strong>Tiempo de preparación:</strong> {{receta.Informacion_General.tiempo_preparacion}}</p>
+                <p><strong>Preparation time:</strong> {{receta.Informacion_General.tiempo_preparacion}}</p>
                 {% endif %}
-
-                {% if receta.Informacion_General.tiempo_cocion == None %}
-                <p><strong>Tiempo de cocción:</strong> No hay tiempo definido</p>
+    
+                {% if receta.Informacion_General.tiempo_coccion == None %}
+                <p><strong>Cooking time:</strong> No time defined</p>
                 {% else %}
-                <p><strong>Tiempo de cocción:</strong> {{receta.Informacion_General.tiempo_coccion}}</p>
+                <p><strong>Cooking time:</strong> {{receta.Informacion_General.tiempo_coccion}}</p>
                 {% endif %}
-
+    
                 {% if receta.Informacion_General.dificultad == None %}
-                <p><strong>Dificultad:</strong> No hay dificultad definida</p>
+                <p><strong>Difficulty:</strong> No difficulty defined</p>
                 {% else %}
-                <p><strong>Dificultad:</strong> {{receta.Informacion_General.dificultad}}</p>
+                <p><strong>Difficulty:</strong> {{receta.Informacion_General.dificultad}}</p>
                 {% endif %}
-
+    
                 {% if receta.Informacion_General.porciones == None %}
-                <p><strong>Posiones</strong> no hay porcion definida</p>
+                <p><strong>Servings:</strong> No serving size defined</p>
                 {% else %}
-                <p><strong>Porciones:</strong> {{receta.Informacion_General.porciones}}</p>
+                <p><strong>Servings:</strong> {{receta.Informacion_General.porciones}}</p>
                 {% endif %}
             </div>
         </div>
@@ -57,160 +57,119 @@
             <form action="{% url 'toggle_follow_recipe' receta_id %}" method="post">
                 {% csrf_token %}
                 {% if receta_id == receta_seguida.receta_id %}
-                    <input type="submit" value="Dejar de Seguir" class="btn btn-danger">
+                    <input type="submit" value="Unfollow" class="btn btn-danger">
                 {% else %}
-                    <input type="submit" value="Seguir" class="btn btn-primary">
+                    <input type="submit" value="Follow" class="btn btn-primary">
                     <input type="hidden" name="imagen" value="{{ receta.Informacion_General.imagen }}">
                     <input type="hidden" name="nombre_receta" value="{{ receta.Informacion_General.nombre }}">
                 {% endif %}
             </form>
             
             {% else %}
-                <p class="text-muted">Inicia sesión para seguir recetas.</p>
+                <p class="text-muted">Log in to follow recipes.</p>
             {% endif %}
         </div>                      
     </div>
+    
+   <!-- Ingredients -->
+<div class="mb-5">
+    <h3>Ingredients</h3>
+    <ul class="list-group">
+        {% for valor in receta.Ingredientes %}
+        <li class="list-group-item">{{valor.cantidad}} {{valor.unidad}}  {{valor.nombre}}</li>
 
-   
-    <!-- Ingredientes -->
-    <div class="mb-5">
-        <h3>Ingredientes</h3>
-        <ul class="list-group">
-            {% for valor in receta.Ingredientes %}
-            <li class="list-group-item">{{valor.cantidad}} {{valor.unidad}}  {{valor.nombre}}</li>
+        {% empty %}
+        <h4>No ingredients available</h4>
+        
+        {% endfor %}
+    </ul>
+</div>
 
+<!-- Diets and Intolerances -->
+<div class="row mb-5">
+    <div class="col-md-6">
+        <h4>Diets</h4>
+        <ul>
+            {% for die in receta.Dietas %}
+            <li>{{die}}</li>
             {% empty %}
-            <h4>No hay recetas disponibles</h4>
-            
+            <li>No diets available</li>
             {% endfor %}
         </ul>
     </div>
-
-    <!-- Dietas e Intolerancias -->
-    <div class="row mb-5">
-        <div class="col-md-6">
-            <h4>Dietas</h4>
-            <ul>
-                {% for die in receta.Dietas %}
-                <li>{{die}}</li>
-                {% empty %}
-                <li>No hay dietas disponibles</li>
-                {%endfor%}
-            </ul>
-        </div>
-        <div class="col-md-6">
-            <h4>Intolerancias</h4>
-            <ul>
-               
-                <li>Lactosa</li>
-            </ul>
-        </div>
-    </div>
-
-    <!-- Información Nutricional -->
-    <div class="mb-5">
-        <h3>Información Nutricional</h3>
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th>Componente</th>
-                    <th>Cantidad</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Calorías</td>
-                    <td>300 kcal</td>
-                </tr>
-                <tr>
-                    <td>Proteínas</td>
-                    <td>25g</td>
-                </tr>
-                <tr>
-                    <td>Carbohidratos</td>
-                    <td>10g</td>
-                </tr>
-                <tr>
-                    <td>Grasas</td>
-                    <td>15g</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-
-    <!-- Equipos necesarios -->
-    <div class="mb-5">
-        <h3>Equipos Necesarios</h3>
+    <div class="col-md-6">
+        <h3>Required Equipment</h3>
         <ul>
-            {%for i in receta.Equipos_Necesarios%}
+            {% for i in receta.Equipos_Necesarios %}
             {% if i == '' %}
-            <li>No hay una lista de equipos a usar</li>
-            {%else%}
+            <li>No equipment list available</li>
+            {% else %}
                 <li>{{i}}</li>
-                {% endif %}
+            {% endif %}
             {% empty %}
-            <li>Nose dispone de una lista de equipos a usar</li>
-            {%endfor%}
+            <li>No equipment list available</li>
+            {% endfor %}
         </ul>
     </div>
+</div>
 
-    <!-- Instrucciones -->
-    <div>
-        <h3>Instrucciones</h3>
-        <ol>
-            {%for i in receta.Instrucciones%}
-                <li>{{i}}</li>
-            {% empty %}
-            <li>Nose dispone de una lista de equipos a usar</li>
-            {%endfor%}
-        </ol>
-    </div>
+<!-- Instructions -->
+<div>
+    <h3>Instructions</h3>
+    <ol>
+        {% for i in receta.Instrucciones %}
+            <li>{{i}}</li>
+        {% empty %}
+        <li>No instructions available</li>
+        {% endfor %}
+    </ol>
+</div>
 
 <br>
 
 
-    <div class="filter">
-        <p class="d-inline-flex">
-            <button class="btn btn-secondary" type="button" data-bs-toggle="collapse"
-                data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
-                Agregar comentario
-            </button>
-        </p>
-        <div class="collapse" id="collapseExample">
-            <div class="card card-body">
-                <div class="row">       
-                    <div class="container mt-4">
-                        <h3>Agregar comentario</h3>
-                        {% if user.is_authenticated %}
-                        <form id="comentarioForm" data-url="{% url 'agregar_comentario' %}" data-receta-id="{{ receta_id }}">
-                            <div class="form-group">
-                                <textarea id="coment_texto" class="form-control" rows="4" cols="50" placeholder="Escribe tu comentario"></textarea>
-                            </div>
-                            <button class="btn btn-primary mt-2" type="submit">Comentar</button>
-                        </form>
-                        {% else %}
-                        <p>Inicia sesión para agregar un comentario.</p>
-                        {% endif %}
-                    </div>
-                  
-                  </div>
-            </div>
-        </div>
-        <h3>Comentarios</h3>
-        <div id="listaComentarios">
-          {% for comentario in comentarios %}
-          <div class="card mb-2">
-            <div class="card-body">
-              <h5 class="card-title">Comentario de: {{ comentario.usuario.username }}</h5>
-              <p class="card-text">{{ comentario.contenido_comentario }}</p>
-              <p class="card-text"><small class="text-muted">{{ comentario.fecha_comentario }}</small></p>
-            </div>
-          </div>
-          {% empty %}
-          <p>No hay comentarios aún. ¡Sé el primero en comentar!</p>
-          {% endfor %}
+<div class="filter">
+    <p class="d-inline-flex">
+        <button class="btn btn-secondary" type="button" data-bs-toggle="collapse"
+            data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+            Add Comment
+        </button>
+    </p>
+    <div class="collapse" id="collapseExample">
+        <div class="card card-body">
+            <div class="row">       
+                <div class="container mt-4">
+                    <h3>Add Comment</h3>
+                    {% if user.is_authenticated %}
+                    <form id="comentarioForm" data-url="{% url 'agregar_comentario' %}" data-receta-id="{{ receta_id }}">
+                        <div class="form-group">
+                            <textarea id="coment_texto" class="form-control" rows="4" cols="50" placeholder="Write your comment"></textarea>
+                        </div>
+                        <button class="btn btn-primary mt-2" type="submit">Comment</button>
+                    </form>
+                    {% else %}
+                    <p>Please log in to add a comment.</p>
+                    {% endif %}
+                </div>
+              
+              </div>
         </div>
     </div>
+    <h3>Comments</h3>
+    <div id="listaComentarios">
+      {% for comentario in comentarios %}
+      <div class="card mb-2">
+        <div class="card-body">
+          <h5 class="card-title">Comment by: {{ comentario.usuario.username }}</h5>
+          <p class="card-text">{{ comentario.contenido_comentario }}</p>
+          <p class="card-text"><small class="text-muted">{{ comentario.fecha_comentario }}</small></p>
+        </div>
+      </div>
+      {% empty %}
+      <p>No comments yet. Be the first to comment!</p>
+      {% endfor %}
+    </div>
+</div>
 
 
 </div>

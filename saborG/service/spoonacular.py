@@ -152,7 +152,7 @@ def obtener_recetas_filtradas_por_dieta(dietas):
             {
                 "id": receta["id"],
                 "nombre": receta["title"],
-                "imagen": receta.get("image", "{% static 'saborG/ICON/3.png' %}"),  # Imagen predeterminada
+                "imagen": receta.get("image", "no_img"),  # Imagen predeterminada
                 "summary": limpiar_html(receta.get("summary", "No disponible")),
             }
             for receta in recetas

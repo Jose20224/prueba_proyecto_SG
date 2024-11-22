@@ -6,7 +6,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}Sabor Global{% endblock %}</title>
+  <title>{% block title %}Global Flavor{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'saborG/CSS/styles.css' %}">
   {% block lick %}
   {% endblock %}
@@ -18,14 +18,14 @@
 
 <body class="hola">
 
-  <header>
+  <header class="encabezadoss">
 
     <nav class="navbar navbar-expand-lg">
       <div class="container-fluid">
         <!-- Sección Izquierda -->
         <div class="navbar-brand d-flex align-items-center izquierda">
           <img class="imagen" src="{% static 'saborG/ICON/logo.png' %}" alt="...">
-          <h1 class="titulo ms-2">Sabor Global</h1>
+          <h1 class="titulo ms-2">Global Flavor</h1>
         </div>
     
         <!-- Botón de menú para pantallas pequeñas -->
@@ -38,7 +38,7 @@
         <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
           <div class="offcanvas-header">
             <img class="imagen" src="{% static 'saborG/ICON/logo.png' %}" alt="...">
-            <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Sabor Global</h5>
+            <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Global Flavor</h5>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
           </div>
           <div class="offcanvas-body">
@@ -46,12 +46,12 @@
             <div class="navbar-nav mx-auto centro">
               <ul class="lista">
                 {% if user.is_authenticated %}
-                <li class="nav-item"><a class="nav-link link" href="{% url 'principal' %}">Inicio</a></li>
-                <li class="nav-item"><a class="nav-link link" href="#">Recetas de la comunidad</a></li>
-                <li class="nav-item"><a class="nav-link link" href="{% url 'mi_lista' %}">Mi lista</a></li>
+                <li class="nav-item"><a class="nav-link link" href="{% url 'principal' %}">Search Recipes</a></li>
+                
+                <li class="nav-item"><a class="nav-link link" href="{% url 'mi_lista' %}">My List</a></li>
                 {% else %}
-                <li class="nav-item"><a class="nav-link link" href="{% url 'index' %}">Inicio</a></li>
-                <li class="nav-item"><a class="nav-link link" href="{% url 'Buscar_recetas' %}">Buscar recetas</a></li>
+                <li class="nav-item"><a class="nav-link link" href="{% url 'index' %}">Beginning</a></li>
+                <li class="nav-item"><a class="nav-link link" href="{% url 'Buscar_recetas' %}">Search Recipes</a></li>
                 {% endif %}
               </ul>
             </div>
@@ -60,11 +60,11 @@
             <div class="navbar-nav derecha">
               <ul class="lista">
                 {% if user.is_authenticated %}
-                <li id="miY_perfil" class="nav-item"><a class="nav-link link" href="{% url 'perfil' %}">Mi perfil</a></li>
+                <li id="miY_perfil" class="nav-item"><a class="nav-link link" href="{% url 'perfil' %}">My profile</a></li>
                 <li class="nav-item"><a class="nav-link link" href="{% url 'logout' %}">Log Out</a></li>
                 {% else %}
-                <li class="nav-item"><a class="link nav-link" href="{% url 'login' %}">Iniciar sesión</a></li>
-                <li class="nav-item"><a class="nav-link link" href="{% url 'registrarse' %}">Registrarse</a></li>
+                <li class="nav-item"><a class="link nav-link" href="{% url 'login' %}">Sign in</a></li>
+                <li class="nav-item"><a class="nav-link link" href="{% url 'registrarse' %}">Register</a></li>
                 {% endif %}
               </ul>
             </div>

@@ -7,36 +7,34 @@ def populate_diet_and_intolerance(apps, schema_editor):
     Intolerancia = apps.get_model('saborG', 'Intolerancia')
 
     dietas_predeterminadas = [
-            {"tipo_dieta": "Vegan", "descripcion": "Ningún ingrediente puede contener carne o subproductos cárnicos, como huesos o gelatina, ni puede contener huevos, lácteos o miel."},
-            {"tipo_dieta": "Pescatarian", "descripcion": "Todo está permitido, excepto la carne y los subproductos cárnicos: algunos pescetarianos comen huevos y lácteos, otros no."},
-            {"tipo_dieta": "Paleo", "descripcion": "Los ingredientes permitidos incluyen carne (especialmente alimentada con pasto), pescado, huevos, verduras, algunos aceites (por ejemplo, aceite de coco y aceite de oliva) y, en cantidades más pequeñas, frutas, nueces y batatas. También permitimos la miel y el jarabe de arce (popular en los postres Paleo, pero los seguidores estrictos de Paleo pueden no estar de acuerdo). Los ingredientes no permitidos incluyen legumbres (por ejemplo, frijoles y lentejas), granos, lácteos, azúcar refinada y alimentos procesados."},
-            {"tipo_dieta": "Primal", "descripcion": "Muy similar a Paleo, excepto que se permiten lácteos: piense en leche cruda y entera, mantequilla, ghee, etc."},
-            {"tipo_dieta": "Low FODMAP", "descripcion": "FODMAP son las siglas en inglés de 'oligosacáridos y polioles fermentables'. Nuestra ontología sabe qué alimentos se consideran ricos en este tipo de carbohidratos (por ejemplo, legumbres, trigo y productos lácteos)."},
-            {"tipo_dieta": "Whole30", "descripcion": "Los ingredientes permitidos incluyen carne, pescado/marisco, huevos, verduras, fruta fresca, aceite de coco, aceite de oliva, pequeñas cantidades de frutos secos y nueces/semillas. Los ingredientes no permitidos incluyen edulcorantes añadidos (naturales y artificiales, excepto pequeñas cantidades de jugo de fruta), lácteos (excepto mantequilla clarificada o ghee), alcohol, granos, legumbres (excepto judías verdes, guisantes dulces y guisantes) y aditivos alimentarios, como carragenina, glutamato monosódico y sulfitos."},
-            {"tipo_dieta": "Vegetarian", "descripcion": "Ningún ingrediente puede contener carne o subproductos cárnicos, como huesos o gelatina."},
-            {"tipo_dieta": "Lacto-Vegetarian", "descripcion": "Todos los ingredientes deben ser vegetarianos y ninguno de los ingredientes puede ser o contener huevo."},
-            {"tipo_dieta": "Ovo-Vegetarian", "descripcion": "Todos los ingredientes deben ser vegetarianos y ninguno de los ingredientes puede ser o contener lácteos."},
-            {"tipo_dieta": "Gluten Free", "descripcion": "Eliminar el gluten significa evitar el trigo, la cebada, el centeno y otros granos que contienen gluten y los alimentos elaborados con ellos (o que pueden haber sido contaminados de forma cruzada)."},
-            {"tipo_dieta": "Ketogenic", "descripcion": "La dieta cetogénica se basa más en la proporción de grasas, proteínas y carbohidratos en la dieta que en ingredientes específicos. En términos generales, los alimentos ricos en grasas y proteínas son aceptables y los alimentos ricos en carbohidratos no lo son. La fórmula que utilizamos tiene un 55-80% de contenido de grasa, un 15-35% de contenido de proteínas y menos del 10% de carbohidratos."},
-        ]
+    {"tipo_dieta": "Vegan", "descripcion": "No ingredient can contain meat or meat by-products, such as bones or gelatin, nor can it contain eggs, dairy, or honey."},
+    {"tipo_dieta": "Pescatarian", "descripcion": "Everything is allowed except meat and meat by-products; some pescatarians eat eggs and dairy, while others do not."},
+    {"tipo_dieta": "Paleo", "descripcion": "Allowed ingredients include meat (especially grass-fed), fish, eggs, vegetables, some oils (e.g., coconut oil and olive oil), and smaller amounts of fruits, nuts, and sweet potatoes. Honey and maple syrup are also allowed (popular in Paleo desserts, but strict Paleo followers might disagree). Disallowed ingredients include legumes (e.g., beans and lentils), grains, dairy, refined sugar, and processed foods."},
+    {"tipo_dieta": "Primal", "descripcion": "Very similar to Paleo, except dairy is allowed: think raw and whole milk, butter, ghee, etc."},
+    {"tipo_dieta": "Low FODMAP", "descripcion": "FODMAP stands for 'fermentable oligosaccharides, disaccharides, monosaccharides, and polyols.' Our ontology knows which foods are considered high in these types of carbohydrates (e.g., legumes, wheat, and dairy products)."},
+    {"tipo_dieta": "Whole30", "descripcion": "Allowed ingredients include meat, fish/seafood, eggs, vegetables, fresh fruit, coconut oil, olive oil, small amounts of nuts, and nut/seed butters. Disallowed ingredients include added sweeteners (natural and artificial, except small amounts of fruit juice), dairy (except clarified butter or ghee), alcohol, grains, legumes (except green beans, sugar snap peas, and snow peas), and food additives such as carrageenan, MSG, and sulfites."},
+    {"tipo_dieta": "Vegetarian", "descripcion": "No ingredient can contain meat or meat by-products, such as bones or gelatin."},
+    {"tipo_dieta": "Lacto-Vegetarian", "descripcion": "All ingredients must be vegetarian, and no ingredients can be or contain eggs."},
+    {"tipo_dieta": "Ovo-Vegetarian", "descripcion": "All ingredients must be vegetarian, and no ingredients can be or contain dairy."},
+    {"tipo_dieta": "Gluten Free", "descripcion": "Eliminating gluten means avoiding wheat, barley, rye, and other gluten-containing grains, as well as foods made with them (or those that may have been cross-contaminated)."},
+    {"tipo_dieta": "Ketogenic", "descripcion": "The ketogenic diet focuses more on the ratio of fats, proteins, and carbohydrates than on specific ingredients. Generally, high-fat and protein-rich foods are acceptable, while high-carb foods are not. Our formula includes 55-80% fat content, 15-35% protein content, and less than 10% carbohydrates."},
+    ]
 
-
-        
-        # Datos predeterminados para el modelo Intolerancia
+    # Default data for the Intolerance model
     intolerancias_predeterminadas = [
-            {"tipo_intolerancia": "Seafood", "descripcion": "Reacción a cualquier tipo de marisco, incluidos los crustáceos y moluscos."},
-            {"tipo_intolerancia": "Peanut", "descripcion": "Reacción a productos derivados del cacahuete, como la mantequilla de cacahuete."},
-            {"tipo_intolerancia": "Grain", "descripcion": "Reacción a productos derivados de granos enteros y refinados."},
-            {"tipo_intolerancia": "Gluten", "descripcion": "Sensibilidad o intolerancia a productos que contienen gluten, como el trigo, la cebada y el centeno."},
-            {"tipo_intolerancia": "Egg", "descripcion": "Reacción a los huevos o productos derivados del huevo."},
-            {"tipo_intolerancia": "Dairy", "descripcion": "Intolerancia o alergia a los productos lácteos, incluyendo la leche y el queso."},
-            {"tipo_intolerancia": "Soy", "descripcion": "Reacción a productos que contienen soja o derivados."},
-            {"tipo_intolerancia": "Sulfite", "descripcion": "Sensibilidad a los sulfitos, que son conservantes comunes en alimentos y bebidas."},
-            {"tipo_intolerancia": "Tree Nut", "descripcion": "Reacción a diferentes tipos de nueces, incluyendo almendras, nueces de Brasil, anacardos, etc."},
-            {"tipo_intolerancia": "Trigo", "descripcion": "Intolerancia o sensibilidad a los productos derivados del trigo."},
-            {"tipo_intolerancia": "Wheat", "descripcion": "Reacción a productos que contienen semillas de sésamo o derivados del sésamo."},
-        ]
-    
+        {"tipo_intolerancia": "Seafood", "descripcion": "Reaction to any type of seafood, including shellfish and mollusks."},
+        {"tipo_intolerancia": "Peanut", "descripcion": "Reaction to peanut-derived products, such as peanut butter."},
+        {"tipo_intolerancia": "Grain", "descripcion": "Reaction to products made from whole and refined grains."},
+        {"tipo_intolerancia": "Gluten", "descripcion": "Sensitivity or intolerance to products containing gluten, such as wheat, barley, and rye."},
+        {"tipo_intolerancia": "Egg", "descripcion": "Reaction to eggs or egg-derived products."},
+        {"tipo_intolerancia": "Dairy", "descripcion": "Intolerance or allergy to dairy products, including milk and cheese."},
+        {"tipo_intolerancia": "Soy", "descripcion": "Reaction to products containing soy or soy derivatives."},
+        {"tipo_intolerancia": "Sulfite", "descripcion": "Sensitivity to sulfites, which are common preservatives in food and beverages."},
+        {"tipo_intolerancia": "Tree Nut", "descripcion": "Reaction to various types of nuts, including almonds, Brazil nuts, cashews, etc."},
+        {"tipo_intolerancia": "Wheat", "descripcion": "Intolerance or sensitivity to products made from wheat."},
+        {"tipo_intolerancia": "Sesame", "descripcion": "Reaction to products containing sesame seeds or sesame derivatives."},
+    ]
+
 
 
       # Crear Dietas predeterminadas

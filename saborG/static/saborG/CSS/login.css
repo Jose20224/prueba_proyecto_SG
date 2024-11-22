@@ -110,3 +110,78 @@ color: rgb(40, 40, 146);
 
 }
 
+
+
+@media (max-width: 976px) {
+
+    .container{
+        height:25rem;
+
+    }
+
+    .image-section{
+        width: 40%;
+        height: 40%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .image-section>img{
+        width: 90%;
+        height: 100%;
+        position: relative;
+        top: 60px;
+    }
+
+    .form-section>h2{
+        font-size: 23px;
+        margin-top: 20px;
+        position: relative;
+        top: 5px;
+    }
+
+
+    
+    .form-section>.Register_from>label{
+
+        font-size: 12px;
+        margin-bottom: 8px;
+
+    }
+
+    .form-section>.Register_from>input{
+
+        font-size: 8px;
+        margin-bottom: 8px;
+
+    }
+
+    
+    .form-section >.Register_from >button {
+
+        padding: 5px;
+        margin-top: 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        margin-left: 5px;
+
+    }
+
+    .link_respaldos{
+        font-size: small;
+        position: relative;
+        bottom: 40px;
+    }
+
+    .link_respaldos>span{
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+    }
+
+
+}

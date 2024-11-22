@@ -11,19 +11,19 @@
 
 <div class="container">
      <div class="form-section">
-         <h2>Recuperar Cuenta</h2>
+         <h2>Recover Account</h2>
          <form class="formulario" action="{% url 'enviar_nombre' %}" method="post">
             {% csrf_token %}
              <div class="elementos">
  
-                 <label for="email">Correo electrónico</label>
-                 <input type="email" id="email" name="email" placeholder="correo@gmail.com" required>
+                 <label for="email">Email</label>
+                 <input type="email" id="email" name="email" placeholder="Email@gmail.com" required>
                  
              </div>
              
              <div class="links">
-                 <button type="submit">Confirmar</button>
-                <span> <a href="{% url val %}">regresar</a> o <a href="{% url 'recuperar_contra' %}">Cambiar contraseña</a> </span>
+                 <button type="submit">Confirm</button>
+                <span> <a href="{% url val %}">return</a> o <a href="{% url 'recuperar_contra' %}">Confirm Change</a> </span>
              </div>
          </form>
      </div>
