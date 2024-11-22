@@ -16,6 +16,7 @@ urlpatterns =[
     path('recuperar_cuenta/<str:val>',views.recuperar_cuenta,name='recuperar_cuenta'),
     path('enviar_nombre',views.enviar_nombre,name='enviar_nombre'),
     path('Buscar_recetas',views.Buscar_recetas,name='Buscar_recetas'),
+    
     path('perfil',views.perfil,name='perfil'),
     path('codigo',views.codigo,name='codigo'),
     path("toggle_follow_recipe/<int:id_receta>", views.toggle_follow_recipe, name="toggle_follow_recipe"),

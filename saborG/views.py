@@ -50,38 +50,50 @@ def index_logiado(request):
     return render(request,'saborG/index_logiado.html',{'dieta':dietas,'randomR':receta,'tipo_comida':tipo_comida})
 
 
-
 def login(request):
     if request.method == "POST":
+        username = request.POST.get("username", "").strip()
+        password = request.POST.get("password", "").strip()
 
-        username = request.POST["username"]
-        password = request.POST["password"]
+        # Verificar si el usuario existe
+        try:
+            userr = User.objects.get(username=username)
+        except User.DoesNotExist:
+            return redirect("login")  # Redirigir al login si el usuario no existe.
 
+        # Comprobar autenticación
         user = authenticate(request, username=username, password=password)
-        userr = User.objects.get(username = username) 
-        activo = complemento_usuarios.objects.get(usuario_id =userr.id)
         
+        # Verificar el estado del usuario en complemento_usuarios
+        try:
+            activo = complemento_usuarios.objects.get(usuario_id=userr.id)
+        except complemento_usuarios.DoesNotExist:
+            return render(request, "saborG/login.html", {
+                "message": "Error al verificar el estado del usuario."
+            })
 
         if user is not None:
-            # Verificar si el usuario está activo
-            if  activo.estado == 'Activo':
-                auth_login(request, user)  # Usamos auth_login para evitar conflicto de nombres
+            if activo.estado == 'Activo':  # Si el usuario está activo
+                auth_login(request, user)  # Iniciar sesión
                 return HttpResponseRedirect(reverse("principal"))
-            else:
-                # Si el usuario no está activo, redirigir a la página de confirmación de código
+            else:  # Si no está activo
                 return render(request, 'saborG/confirmar_codigo.html', {
-                    "username":username })
+                    "username": username
+                })
         else:
             return render(request, "saborG/login.html", {
-                "message": "Incorrect username and/or password."
+                "message": "Nombre de usuario y/o contraseña incorrectos."
             })
     else:
         return render(request, "saborG/login.html")
 
 
+
 def logout_view(request):
     logout(request)
+    
     return HttpResponseRedirect(reverse("index"))
+
 
 
 def registrarse(request):
@@ -160,6 +172,7 @@ def registrarse(request):
     else:
         return render(request, "saborG/registrarse.html")
     
+
 
 def confirmar_codigo(request):
     if request.method == 'POST':
@@ -283,13 +296,14 @@ def perfil(request):
         )
 
 def recuperar_cuenta(request, val):
+        
         return render(request, 'saborG/recuperar_cuenta.html', {'val': val})
 
 
 @require_POST
 def enviar_nombre(request):
     ema = request.POST.get('email')
-
+    valor = request.POST.get('valor')
         # Verificar si el usuario existe
     usuario = User.objects.filter(email=ema) # Obtiene el primer usuario con ese correo
     if usuario:
@@ -318,8 +332,8 @@ def enviar_nombre(request):
     else:
         return render(request, 'saborG/recuperar_cuenta.html', {
                 
-                'error': 'A user was not found with that email.'  # Mensaje de error
-            }) 
+                'error': 'A user was not found with that email.',  # Mensaje de error
+            'val':valor}) 
 
 
 
@@ -480,8 +494,6 @@ def mi_lista(request):
     return render(request, 'saborG/mi_lista.html', {'recetas_seguidas': recetas_seguidas})
 
 
-
-@login_required
 def recetas(request, i):
     # Componer datos de la receta (esto debería devolver información sobre la receta basada en `i`)
     receta_encontrada = componer_datos(i)
@@ -489,19 +501,24 @@ def recetas(request, i):
     if receta_encontrada is None:
         return redirect('index_logiado', {'mensaje': 'Receta no encontrada'})
 
-    # Verificar si el usuario ya sigue esta receta en la base de datos
-    receta_seguida = RecetaSeguida.objects.filter(usuario=request.user, receta_id=i).first()
+    # Inicializar `receta_seguida` como None por defecto
+    receta_seguida = None
+
+    # Si el usuario está autenticado, buscar si sigue la receta
+    if request.user.is_authenticated:
+        receta_seguida = RecetaSeguida.objects.filter(usuario=request.user, receta_id=i).first()
 
     # Comentarios relacionados con la receta
     comentarios = ComentarioReceta.objects.filter(receta=i).order_by('-fecha_comentario')
-   
+
     # Contexto para la plantilla
     return render(request, 'saborG/recetas.html', {
         'receta': receta_encontrada,
         'receta_id': i,
-        'receta_seguida': receta_seguida,  # Se usará para determinar la acción en el formulario
+        'receta_seguida': receta_seguida,  # Será None para usuarios no logueados
         'comentarios': comentarios,
     })
+
 
 
 
