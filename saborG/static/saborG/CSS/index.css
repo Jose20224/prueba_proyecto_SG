@@ -8,14 +8,16 @@
 
 
 .principal>.contenedor{
-background-color: bisque;
+background-color: rgb(228, 233, 130);
 
 width: 80%;
-height: 46rem;
-margin: 30px;
+height: 30rem;
+margin: 20px;
 
 display: flex;
 justify-content: center;
+
+border-radius: 20px;
 
 opacity: 0;  /* Elementos invisibles por defecto */
 transform: translateY(50px); /* Los elementos están desplazados hacia abajo */
@@ -53,15 +55,30 @@ animation: aparecer 1s ease-out forwards; /* Aplicamos la animación */
 }
 
 .cont_info>h4{
-    font-size: 2rem;
+    font-size: 1.5rem;
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
     text-shadow: 6px 8px 9px rgba(93, 93, 93, 0.841);
 }
 .cont_info>p{
-    font-size: 1.5rem;
+    font-size: 1.2rem;
     width: 70%;
 }
 
+
+.image_index{
+
+    width: 55%;
+    height: 40%;
+    border-radius: 20px;
+}
+
+.image_index2{
+
+width: 55%;
+height: 50%;
+
+border-radius: 20px;
+}
 
 @keyframes aparecer {
     0% {

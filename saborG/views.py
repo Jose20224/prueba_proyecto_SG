@@ -1,70 +1,66 @@
-from django.shortcuts import render,redirect
-from django.urls import reverse
-from django.http import HttpResponse, HttpResponseRedirect
-from .service import spoonacular
+from .models import Userdieta,Intolerancia,ComentarioReceta,CalendarioReceta,RecetaSeguida
+from .models import User,complemento_usuarios,Dieta,TipComida,UserIntolerancia
+from django.http import  HttpResponseRedirect
+
 from django.contrib.auth import authenticate,logout,login as auth_login
-from .models import User,complemento_usuarios,Dieta,TipComida,UserIntolerancia,Userdieta,Intolerancia,ComentarioReceta,CalendarioReceta,RecetaSeguida
-from django.shortcuts import get_object_or_404
-from django.core.mail import send_mail
-from django.conf import settings
-from django.db import IntegrityError
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.hashers import make_password
 
 from django.core.files.storage import default_storage
+from django.views.decorators.http import require_POST
+from django.views.decorators.csrf import csrf_exempt
+
+from django.template.loader import render_to_string
+from django.shortcuts import get_object_or_404
+from django.shortcuts import render,redirect
+
+from django.core.mail import send_mail
+from django.utils.timezone import now
+from django.db import IntegrityError
+
+from django.http import JsonResponse
+from django.contrib import messages
+from .service import spoonacular
+
+from django.conf import settings
+from django.urls import reverse
 
 import datetime
-from django.contrib.auth.hashers import make_password
 import string
 import random
-# Create your views here.
 
-from django.contrib import messages
 import os
 import json
-from django.http import JsonResponse
-from django.views.decorators.csrf import csrf_exempt
-from django.views.decorators.http import require_POST
-
-from django.core.mail import EmailMultiAlternatives
-from django.template.loader import render_to_string
-
-from django.contrib.auth.decorators import login_required
-from django.utils.timezone import now
-
-
-
 
 # Almacén temporal para códigos de recuperación
 codigos_recuperacion = {}
-
-
-
 
 
 def index(request):
     
     return render(request,'saborG/index.html')
 
-
+@login_required
 def index_logiado(request):
 
     tipo_comida = TipComida.objects.all()
-    dietas = Dieta.objects.all()
-    
+    dietas = Dieta.objects.all()    
     receta = spoonacular.obtener_recetas_random()
-
-
 
     return render(request,'saborG/index_logiado.html',{'dieta':dietas,'randomR':receta,'tipo_comida':tipo_comida})
 
 
+
 def login(request):
     if request.method == "POST":
+
         username = request.POST["username"]
         password = request.POST["password"]
+
         user = authenticate(request, username=username, password=password)
         userr = User.objects.get(username = username) 
         activo = complemento_usuarios.objects.get(usuario_id =userr.id)
-        print(activo.estado)
+        
 
         if user is not None:
             # Verificar si el usuario está activo
@@ -81,8 +77,6 @@ def login(request):
             })
     else:
         return render(request, "saborG/login.html")
-
-
 
 
 def logout_view(request):
@@ -167,7 +161,6 @@ def registrarse(request):
         return render(request, "saborG/registrarse.html")
     
 
-
 def confirmar_codigo(request):
     if request.method == 'POST':
        
@@ -205,7 +198,7 @@ def confirmar_codigo(request):
 
 
 
-
+@login_required
 def perfil(request):
     if request.method == 'POST':
         usuario = request.user
@@ -273,8 +266,6 @@ def perfil(request):
         # Obtener el plan de comidas del usuario actual
         plan_actual = CalendarioReceta.objects.filter(usuario=request.user).order_by('fecha_programada', 'hora_programada')
 
-
-
         return render(
             request,
             'saborG/perfil.html',
@@ -291,12 +282,9 @@ def perfil(request):
             }
         )
 
-
-
-
 def recuperar_cuenta(request, val):
-    
         return render(request, 'saborG/recuperar_cuenta.html', {'val': val})
+
 
 @require_POST
 def enviar_nombre(request):
@@ -420,7 +408,7 @@ def Buscar_recetas(request):
     valor = spoonacular.obtener_recetas_random()
     return render(request,'saborG/Buscar_recetas.html',{'valor':valor})
 
-
+@login_required
 def obtener_filtros_usuario(usuario):
     """
     Obtiene las dietas e intolerancias asociadas al usuario.
@@ -588,6 +576,7 @@ def componer_datos(id):
     
 
 
+@login_required
 def toggle_follow_recipe(request, id_receta):
     """
     Permite a un usuario seguir o dejar de seguir una receta y la guarda en la base de datos.
@@ -661,9 +650,6 @@ def verificar_primer_ves(request):
         return JsonResponse({"error": "Usuario no tiene datos de complemento"}, status=404)
 
 
-
-
-
 @login_required
 def crear_plan_comida(request):
     if request.method == 'POST':
@@ -685,6 +671,7 @@ def crear_plan_comida(request):
         )
         return redirect('perfil')
     
+
 @login_required
 def eliminar_plan_comida(request, id):
     try:
