@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: Sabor Global
+    buildCommand: "./build.sh"
+    env: python
+    startCommand: "gunicorn saborG.wsgi:application"

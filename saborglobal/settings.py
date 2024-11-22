@@ -44,7 +44,7 @@ SECRET_KEY = 'django-insecure-5vti&u22+u4q(6_bkqa04a*m9wc$^*=upq&y8qpplus)rsyn7q
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 AUTH_USER_MODEL = 'saborG.User'
 
