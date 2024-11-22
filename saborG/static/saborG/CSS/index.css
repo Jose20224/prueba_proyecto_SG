@@ -118,6 +118,7 @@ border-radius: 20px;
     
     .principal>.contenedor{
         height: 30rem;
+        margin: 50px;
     }
 
     .cont_info>h4{
